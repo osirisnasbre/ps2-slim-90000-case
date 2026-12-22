@@ -1,6 +1,6 @@
 # Parts that are not 3D printed
 
-[Português](PARTS.pt-BR.md) · [Back to the project](README.md)
+[Back to the project](README.md)
 
 Everything you need besides the printed parts. The pictures are drawings made for this project, not photos: use them to recognise the part, and use the size column to buy it. Pictures are not to scale with each other.
 

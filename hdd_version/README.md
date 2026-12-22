@@ -1,6 +1,6 @@
 # Version with a hard drive bay
 
-[Português](README.pt-BR.md) · [Main guide](../README.md)
+[Main guide](../README.md)
 
 The same case, with a 2.5" drive bay screwed directly under the left side (the Memory Card side). It works upright or lying flat. Lying flat, two small removable feet level the right side.
 
@@ -41,7 +41,7 @@ If you already printed the normal case, you only need the bottom shell (`bottom`
 ## Assembly
 1. Screw the drive to the drawer with 4 M3 × 4 screws, connector towards the rear.
 2. Take the console apart as in the main guide. Before fitting the electronics, pass the cable through the hole at the back of the bottom shell.
-3. Inside, bring the cable **up at the back, then forward on top of the left edge of the motherboard**. Fix it there with tape. Keep the outer jacket on along the whole power supply, and make sure that the cable cannot touch the power supply board.
+3. Inside, bring the cable **up at the back, then forward on top of the left edge of the motherboard**, over the heads of the two screws there, and then along the front to the USB port. Fix it with tape, not under a screw. Keep the outer jacket on along the whole power supply, and make sure that the cable cannot touch the power supply board.
 4. Solder and insulate the wires (see below), then assemble the console as usual. Underneath, use the original screws **only in the 2 middle holes**.
 5. Covers: fit only **3, 6 and 7**. Keep 1, 2 and 8 for when you remove the bay, and 4 and 5 for when you remove the feet.
 6. Plug the cable into the adapter. Leave about 110 mm of loose cable inside the bay, so that the drawer can open, and **fix the cable with a cable tie to one of the bars at the back of the bay**. Without it, opening the drawer pulls on the solder joints.
@@ -79,4 +79,4 @@ export PS2_HDD=1
 
 In Windows PowerShell: `$env:PS2_HDD="1"`.
 
-The interactive model of this version is [viewer.html](viewer.html): download it and open it in a browser.
+The interactive model of this version, with the adapter and the route of the cable, is [viewer.html](viewer.html): download it and open it in a browser.

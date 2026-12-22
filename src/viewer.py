@@ -2,6 +2,7 @@
 import base64,json,pathlib,re,sys,numpy as np,case
 from parameters import P
 from model import load,ROOT,HDD
+import extras
 g=lambda n,d:getattr(case,n,d)
 X0,X1,Y0,Y1,ZB,ZT=[g(n,d) for n,d in zip("X0 X1 Y0 Y1 ZB ZT".split(),(-62.5,167.5,-57,95,-6,22))]; ZS,ZL,XS=g("ZS",6.6),g("ZL",19.7),g("XS",33.9)
 C=np.array([115.,76.,14.]); O=np.array([X0,Y0,ZB])+C                                    # scene centre; outer dimensions = scene + C
@@ -24,7 +25,13 @@ T.update({"hdd_body":("Drive bay","Holds the drive drawer. Screwed to the bottom
  "screws_support":("Foot screws","Hold the feet and the case together.",K3,(0,0,-80),"Not printed: 2 M3 x 16."),
  "screws_hdd_long":("Long bay screws","Go through the bay and hold bay and case together.",K3,(0,0,-115),"Not printed: 2 M3 x 30."),"screws_hdd_lip":("Bay lip screws","Hold the lip of the bay to the bottom shell.",K3,(0,0,-90),"Not printed: 2 M3 x 8."),
  "screws_hdd_drive":("Hard drive screws","Join the drive to the drawer.",K3,(0,-150,-95),"Not printed: 4 countersunk M3 x 4.")})
-HW=dict(hdd=("2.5\" drive (HDD or SSD)","Stores the games. Connects over USB.","#8f9498",METAL),pcb=("Motherboard","The main board, with the console's chips.","#0d3a22",BOARD),shield=("Motherboard metal shield","Blocks interference and spreads the heat.","#a9adb0",METAL),
+T.update(spring=("Eject spring","Pushes the latch back after you press the eject button.",K3,(0,20,98),"Not printed: ballpoint pen spring, cut to about 10 mm. Shown compressed, as fitted."),
+ screws_board=("Motherboard screws","Fix the motherboard to the bottom shell.",K3,(0,0,48),"Not printed: the 7 original screws."),screws_fan=("Fan screws","Fix the fan to the metal shield.",K3,(0,0,72),"Not printed: the 3 original screws. Position approximate."),
+ screw_psu=("Power supply screw","Fixes the power supply to the bottom shell.",K3,(0,0,85),"Not printed: the original screw."),
+ heat_shrink=("Heat-shrink tubing","Insulates the four solder joints.","#7a1f1f",(0,0,36),"Not printed. Or use insulating tape."),cable_tie=("Cable tie","Holds the cable to the bay, so that the drawer does not pull on the solder joints.","#d8dadc",(0,40,-75),"Not printed: one small cable tie."))
+HW=dict(thermal_pad=("Thermal pad","Carries heat from the chips to the metal shield.","#7f9fc4",SATIN),flat_cables=("Flat cables","Connect the laser, the motors and the power button board to the motherboard.","#d9dbd6",SATIN),fan_cable=("Fan cable","Powers the fan.","#8a2a22",SATIN),psu_cable=("Power supply cable","Takes power to the motherboard.","#c9a227",SATIN),
+ adapter=("USB-SATA adapter","Connects the drive to USB.","#1f2124",SATIN),usb_cable=("USB cable, soldered to the motherboard","Goes from the bay to one of the USB ports, over two of the motherboard screws.","#3f6fb5",SATIN),usb_cable_slack=("USB cable, loose part","Follows the drawer when it opens.","#3f6fb5",SATIN),
+ hdd=("2.5\" drive (HDD or SSD)","Stores the games. Connects over USB.","#8f9498",METAL),pcb=("Motherboard","The main board, with the console's chips.","#0d3a22",BOARD),shield=("Motherboard metal shield","Blocks interference and spreads the heat.","#a9adb0",METAL),
  psu_pcb=("Power supply board","Converts mains power for the console. Holds a charge even when unplugged.","#6b4a1f",BOARD),psu_parts=("Power supply components","The parts mounted on the power supply board.","#3a3d42",BOARD),psu_solder=("Power supply solder joints","The solder side of the power supply board.","#9a9da0",METAL),
  fan=("Fan","Pushes the hot air out.","#17181a",SATIN),drive_plate=("Disc drive chassis","The metal base that holds the drive.","#8f9498",METAL),spindle=("Disc motor","The disc sits on it and spins.","#74787c",METAL),
  lens_carriage=("Lens (laser)","Reads the disc. Moves from the centre to the edge.","#26282b",SATIN),guide_rod=("Lens rail","The lens slides along it.","#c4c7ca",METAL),lead_screw=("Lens drive screw","Turns and pushes the lens.","#c4c7ca",METAL),sled_motor=("Lens motor","Turns the screw that moves the lens.","#85898d",METAL),
@@ -33,15 +40,22 @@ HW=dict(hdd=("2.5\" drive (HDD or SSD)","Stores the games. Connects over USB.","
  optical_out=("Digital audio output","Sends sound to a home theater over an optical cable.","#1c1d1f",SATIN),rj45=("Network port","Connects the console to a wired network.","#c3c5c4",METAL),inlet=("Power inlet","Where the power cord goes.","#1d1e20",SATIN),
  sensor_pcb=("Power button and remote control board","Receives the button press and the remote control signal.","#0d3a22",BOARD),disc=("Disc (CD/DVD)","The game disc, to check the fit and the spin.","#c8cbd0",DISC))
 PAINT=dict(paint_eject=("eject_button",8),paint_power=("power_reset_button",9),paint_reset=("power_reset_button",10))   # painted symbols: become part of the button
+BOUGHT=("screw","hinge_pins","spring","heat_shrink","cable_tie")
 def joint(n):
     if n in("eject_button","paint_eject","lid_latch"): return "eject"
-    if "hdd_drawer" in n or n in("hw_hdd","screws_hdd_drive"): return "drawer"
+    if n=="spring" or n=="hw_usb_cable_slack": return n[-6:].strip("_")
+    if "hdd_drawer" in n or n in("hw_hdd","hw_adapter","screws_hdd_drive"): return "drawer"
     if "power" in n or "reset" in n: return "power"
     if (k:=re.search(r"mc_door_(\d)",n)): return "mc"+k[1]
     return "lid" if re.match("disc_lid|screw_lid_switch",n) else "disc" if n=="hw_disc" else ""
 def info(n,z0):
     j=joint(n); like={"eject":"eject_button","power":"power_reset_button","mc1":"mc_door_1","mc2":"mc_door_2","lid":"disc_lid"}.get(j); nice=re.sub("^hw_","",n).replace("_"," ").capitalize()
     if n=="hw_hdd": return HW["hdd"][:3]+((0,-150,-55),"Bought separately.")
+    if n=="hw_adapter": return HW["adapter"][:3]+((0,-150,-55),"Bought separately. The largest size that fits is 66 x 36 x 9 mm, with the bend of the cable. Not tested.")
+    if n=="hw_usb_cable_slack": return HW["usb_cable_slack"][:3]+((0,30,-60),"Shown straight. Leave about 110 mm loose here.")
+    if n=="hw_usb_cable": return HW["usb_cable"][:3]+((0,0,30),"Bought separately: up to 3 mm thick. Wiring not tested.")
+    if n=="hw_thermal_pad": return HW["thermal_pad"][:3]+((0,0,30),"Only needed if you separate the shield from the motherboard. Position approximate.")
+    if n in("hw_flat_cables","hw_fan_cable","hw_psu_cable"): return HW[n[3:]][:3]+((0,0,60),"Original console part. The route is approximate: follow the photos you took.")
     if n.startswith("hw_"): l,q,c,_=HW.get(n[3:],(nice,"","#3a3d42",BOARD)); return l,q,c,(0,0,24+3*(z0-ZB)),"Original console part. Simplified drawing."
     if n in T: return T[n]
     k=re.sub(r"\D","",n)
@@ -52,7 +66,7 @@ def material(n,v,N):   # material per triangle; v = vertices (t,3,3), N = normal
     c=v.mean(1); m=np.full(len(v),SATIN); d=np.min([c[:,0]-X0,X1-c[:,0],c[:,1]-Y0,Y1-c[:,1]],0); side=np.abs(N[:,2])<.3; j=joint(n)
     if n in PAINT: m[:]=PAINT[n][1]
     elif n.startswith("hw_"): m[:]=HW.get(n[3:],(0,0,0,BOARD))[3]
-    elif n.startswith(("screw","hinge_pins")): m[:]=METAL
+    elif n.startswith(BOUGHT): m[:]=SATIN if n in("heat_shrink","cable_tie") else METAL
     elif n=="ir_window": m[:]=SMOKE
     elif n=="disc_lid": m[N[:,2]>.9]=GRAIN
     elif n.startswith("mc_door"): m[:]=FINE
@@ -73,17 +87,17 @@ def weld(m,n,crease=np.cos(np.radians(32))):   # smooth normals with a crease an
     at=np.zeros(len(V),np.int64); at[c]=ix; vb=np.zeros(len(R),[("p","<i2",4),("n","i1",4)]); vb["p"]=R[:,:4]; vb["n"][:,:3]=R[:,4:]
     return vb,ix.astype("<u4"),at[np.c_[h[w]//len(V),h[w]%len(V)]].ravel().astype("<u4"),int(cx.sum())*2
 def main():
-    _,M=load(); parts=[]; vb,ib,lb=[],[],[]; nv=ni=nl=0
+    _,M=load(); M.update(extras.build(M)); parts=[]; vb,ib,lb=[],[],[]; nv=ni=nl=0
     for n,m in M.items():
         if n in PAINT and PAINT[n][0] in M: continue
         v,i,l,x=weld(m,n)
         for k,(own,_) in PAINT.items():
             if own==n and k in M: a,q,r,_=weld(M[k],k); i,l=np.r_[i,q+len(v)].astype("<u4"),np.r_[l,r+len(v)].astype("<u4"); v=np.r_[v,a]
-        b=np.array(m.bounding_box()); lab,use,col,off,note=info(n,b[2]); hw=n.startswith("hw_"); pr=not hw and not n.startswith(("screw","hinge_pins"))
+        b=np.array(m.bounding_box()); lab,use,col,off,note=info(n,b[2]); hw=n.startswith("hw_"); pr=not hw and not n.startswith(BOUGHT)
         parts.append(dict(n=n,l=lab,use=use,g=2 if hw else 3 if not pr else 0 if n in("base","upper_shell","disc_lid") else 1,hw=int(hw),pr=int(pr),c=col,o=off,j=joint(n),note=note,vol=round(m.volume()/1000,2),lo=(b[:3]-O).round(3).tolist(),hi=(b[3:]-O).round(3).tolist(),v0=nv,nv=len(v),i0=ni,ni=len(i),l0=nl,nl=len(l),nx=x,op=1,glass=int(n=="ir_window")))
         vb.append(v); ib.append(i+nv); lb.append(l+nv); nv+=len(v); ni+=len(i); nl+=len(l)
     hy,hz=g("HY",92.7),g("HZ",18.6); dy,dz=g("DAX",(-53.6,19.9)); cx,cy=P.disc_center
-    J=dict(lid=[hy-O[1],hz-O[2]],mc=[dy-O[1],dz-O[2]],disc=[cx-O[0],cy-O[1]],eject=1.6,power=1.2)
+    J=dict(lid=[hy-O[1],hz-O[2]],mc=[dy-O[1],dz-O[2]],disc=[cx-O[0],cy-O[1]],eject=1.6,power=1.2,spring=[extras.SPRING[1]-O[1],extras.SPRING[1]-extras.SPRING[0]],slack=[extras.SLACK[1]-O[1],extras.SLACK[1]-extras.SLACK[0]])
     D=b"".join(x.tobytes() for x in vb)+b"".join(x.tobytes() for x in ib)+b"".join(x.tobytes() for x in lb)
     h=pathlib.Path(__file__).with_name("viewer_template.html").read_text(encoding="utf-8")
     for k,x in dict(PARTS=parts,JOINTS=J,COUNTS=[nv,ni,nl]).items(): h=h.replace(f"__{k}__",json.dumps(x,ensure_ascii=False))

@@ -2,8 +2,6 @@
 
 Replica of the original case (230 × 152 × 28 mm with feet), without Sony logos. It takes the original motherboard, power supply, disc drive and fan.
 
-[Versão em português](README.pt-BR.md)
-
 ![Original console on the left, model on the right](images/original_vs_model.png)
 
 **It has not been printed or assembled for real yet.** Fit and assembly have only been checked on the computer. Print the test first.
@@ -133,7 +131,7 @@ Take a photo of every cable before you unplug it, and keep the screws sorted by 
 7. Upper shell, upside down on a cloth:
    - Memory Card doors: push the pins into their slots from the inside. If they do not go in, open the slot a little with a file;
    - buttons, from the inside;
-   - latch, with the spring already in its bracket and slightly compressed, and 2 M3 × 8 screws. Press the eject button: it must come back by itself.
+   - latch, with the pen spring (about 10 mm) on the two small round pins, one on the latch and one on its bracket, slightly compressed, and 2 M3 × 8 screws. Press the eject button: it must come back by itself.
 8. Hold the power button with a piece of tape on the outside. Turn the shell over and close the case without pinching any cable.
 9. Case screws: start all 6 loosely, then tighten them.
 10. Lid: clean the hinge holes with a 2 mm drill bit. Line up the lid, push the rod in from the right, and put a drop of glue on the right end only.
@@ -179,7 +177,7 @@ Covers 7 and 8 have no screw behind them: they are only feet. The orange ones ar
 | `STL/` | single parts, already in printing position. `split/` has the cut ones (`2x1` = 2 columns × 1 row). Print 4 of the ring you use |
 | `STEP/` | for FreeCAD, Fusion 360, SolidWorks. Parts are in their place in the console. `electronics_reference.step` has the simplified electronics |
 | `hdd_version/` | the version with a hard drive bay |
-| `viewer.html` | interactive 3D model: download it and open it in a browser |
+| `viewer.html` | interactive 3D model with every part, including the spring, screws and cables: download it and open it in a browser |
 | `src/` | the Python code that generates everything |
 
 ## Modifying it
@@ -196,6 +194,7 @@ python check_assembly.py   # can it be assembled?
 python build.py            # generates STL, 3MF, STEP and plate drawings
 python check_split.py      # joints of the split parts
 python check_plates.py     # does everything fit on the beds?
+python extras.py           # spring, small screws and cables shown in the viewer: any clash?
 python viewer.py           # generates the viewer
 python parts.py            # generates the parts list
 python pack.py             # generates the ZIPs of the release

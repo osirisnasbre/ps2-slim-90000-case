@@ -27,7 +27,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--hi);margin:0;flex
 dialog{border:1px solid var(--line);border-radius:10px;max-width:440px;width:calc(100% - 24px);color:inherit}dialog table{border-collapse:collapse;width:100%}td{padding:3px 6px;vertical-align:top}kbd{font:12px ui-monospace,monospace;border:1px solid var(--line);border-radius:4px;padding:1px 5px;background:var(--bg);white-space:nowrap}
 #err{display:none;padding:24px}small{color:var(--dim)}
 @media(max-width:719px){body{grid-template:"v" minmax(0,1fr) "p" 44%/minmax(0,1fr)}body.min{grid-template:"v" minmax(0,1fr) "p" 0/minmax(0,1fr)}#panel{border-right:0;border-top:1px solid var(--line)}button,select{padding:6px 8px}.bar{font-size:13px}.wd{display:none}}
-</style></head><body>
+#card select{max-width:100%;box-sizing:border-box}</style></head><body>
 <div id="panel"><div role="tablist" aria-label="Panel"></div>
 <section role="tabpanel" id="t0" data-t="Parts"><div id="card" hidden></div>
  <div class="row"><button id="all">Show all</button><button id="none">Hide all</button><button id="shell">Case only</button></div><div class="row"><button id="multi" aria-pressed="false">Select several</button><button id="gopen">Open groups</button><button id="gshut">Close groups</button><button id="gdef">Reset groups</button></div><input id="find" type="search" placeholder="Find a part" aria-label="Find a part" style="width:100%;font:inherit;padding:7px;border:1px solid var(--line);border-radius:6px"><div id="list"></div></section>
@@ -52,7 +52,7 @@ const DEG=Math.PI/180,cl=(x,a,b)=>Math.min(b,Math.max(a,x)),dot=(a,b)=>a[0]*b[0]
 const mul=(a,b)=>{const r=new Float32Array(16);for(let c=0;c<4;c++)for(let i=0;i<4;i++)r[c*4+i]=a[i]*b[c*4]+a[4+i]*b[c*4+1]+a[8+i]*b[c*4+2]+a[12+i]*b[c*4+3];return r};
 const T=(x,y,z)=>[1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1],Rx=t=>{const c=Math.cos(t),s=Math.sin(t);return[1,0,0,0,0,c,s,0,0,-s,c,0,0,0,0,1]},Ry=t=>{const c=Math.cos(t),s=Math.sin(t);return[c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1]},Rz=t=>{const c=Math.cos(t),s=Math.sin(t);return[c,s,0,0,-s,c,0,0,0,0,1,0,0,0,0,1]};
 const xf=(m,p)=>[m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13],m[2]*p[0]+m[6]*p[1]+m[10]*p[2]+m[14]],xi=(m,p,w)=>{const d=[p[0]-m[12]*w,p[1]-m[13]*w,p[2]-m[14]*w];return[m[0]*d[0]+m[1]*d[1]+m[2]*d[2],m[4]*d[0]+m[5]*d[1]+m[6]*d[2],m[8]*d[0]+m[9]*d[1]+m[10]*d[2]]};
-for(const p of P){p.c0=p.c;p.vis=!p.hw;p.u=[0,0,0];p.r=[0,0,0];p.mid=[0,1,2].map(i=>(p.lo[i]+p.hi[i])/2);const d=nrm([p.mid[0],p.mid[1]*1.4,p.mid[2]*2.5]);p.xo=[0,0,0];p.rad=p.n=="base"?[0,0,0]:d.map(x=>x*150)}
+for(const p of P){p.c0=p.c;p.vis=true;p.u=[0,0,0];p.r=[0,0,0];p.mid=[0,1,2].map(i=>(p.lo[i]+p.hi[i])/2);const d=nrm([p.mid[0],p.mid[1]*1.4,p.mid[2]*2.5]);p.xo=[0,0,0];p.rad=p.n=="base"?[0,0,0]:d.map(x=>x*150)}
 const st={lid:0,mc:0,dr:0,eject:0,power:0,spin:0,ex:0,a:-35*DEG,e:33*DEG,D:700,x:0,y:0,z:0},CAM=new Set(["a","e","D","x","y","z"]),DEF={laz:-55,lel:58,li:1,lamb:1,ex:1,gr:1,gs:1};
 const O={...DEF,exm:0,cut:-1,cp:[115,76,14],flip:false,csel:false,look:0,bg:0,gsh:true,ortho:false,rot:false,disc:false,mode:0,guide:false,inside:false};
 let SEL=new Set,selG=null,HOV=new Set,geo=true,moved=true,acc=0,raf=0,meas=[],G=[],hoverP=null,undo=[];
@@ -128,7 +128,8 @@ const lin=h=>[1,3,5].map(i=>{const x=parseInt(h.slice(i,i+2),16)/255;return x<=.
 let box=[[-115,-76,-14],[115,76,14]],R0=140,SC=[0,0,0];
 const corners=(p,f)=>{for(let i=0;i<8;i++)f(xf(p.M,[i&1?p.hi[0]:p.lo[0],i&2?p.hi[1]:p.lo[1],i&4?p.hi[2]:p.lo[2]]))},bbox=L=>{const a=[1e9,1e9,1e9],b=[-1e9,-1e9,-1e9];for(const p of L)corners(p,q=>q.forEach((x,i)=>{a[i]=Math.min(a[i],x);b[i]=Math.max(b[i],x)}));return L.length?[a,b]:[[-115,-76,-14],[115,76,14]]};
 const hinge=(y,z,t)=>mul(T(0,y,z),mul(Rx(t),T(0,-y,-z)));
-const joint=p=>{switch(p.j){case"lid":return hinge(...J.lid,-st.lid*DEG);case"mc1":case"mc2":return hinge(...J.mc,st.mc*DEG);case"eject":return T(0,st.eject*J.eject,0);case"power":return T(0,st.power*J.power,0);case"drawer":return T(0,-st.dr,0);case"disc":return mul(T(J.disc[0],J.disc[1],0),mul(Rz(st.spin),T(-J.disc[0],-J.disc[1],0)))}return T(0,0,0)};
+const along=(y,l,d)=>{const m=T(0,-y*d/l,0);m[5]=1+d/l;return m}; // stretches a part along y, with its rear end (y) fixed
+const joint=p=>{switch(p.j){case"lid":return hinge(...J.lid,-st.lid*DEG);case"mc1":case"mc2":return hinge(...J.mc,st.mc*DEG);case"eject":return T(0,st.eject*J.eject,0);case"power":return T(0,st.power*J.power,0);case"drawer":return T(0,-st.dr,0);case"spring":return along(...J.spring,-st.eject*J.eject);case"slack":return along(...J.slack,st.dr);case"disc":return mul(T(J.disc[0],J.disc[1],0),mul(Rz(st.spin),T(-J.disc[0],-J.disc[1],0)))}return T(0,0,0)};
 const pose=()=>{const x=st.ex/100;for(const p of P){const o=p.xo,c=p.mid;let m=mul(T(o[0]*x+p.u[0],o[1]*x+p.u[1],o[2]*x+p.u[2]),joint(p));if(p.r.some(Boolean))m=mul(m,mul(T(...c),mul(Rz(p.r[2]*DEG),mul(Ry(p.r[1]*DEG),mul(Rx(p.r[0]*DEG),T(-c[0],-c[1],-c[2]))))));p.M=m}
  box=bbox(P.filter(p=>p.vis));SC=[0,1,2].map(i=>(box[0][i]+box[1][i])/2);R0=len(sub(box[1],box[0]))/2+1};
 const FOV=26*DEG;let CM;
@@ -222,7 +223,7 @@ const doUndo=()=>{const s=undo.pop();$("undo").disabled=!undo.length;if(!s)retur
 const tabs=[...document.querySelectorAll("[role=tabpanel]")],tl=document.querySelector("[role=tablist]"),tab=i=>tabs.forEach((s,k)=>{s.hidden=k!=i;tl.children[k].setAttribute("aria-selected",k==i);tl.children[k].tabIndex=k==i?0:-1});
 tabs.forEach((s,i)=>tl.append(E("button",{role:"tab","aria-controls":s.id,onclick:()=>tab(i),onkeydown:e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const k=(i+d+4)%4;tab(k);tl.children[k].focus()}}},s.dataset.t)));tab(0);
 /* groups: node = {l:label, k:[part name | node], cus:created by the user, open} */
-const byN=Object.fromEntries(P.map(p=>[p.n,p])),GN=["Case","Buttons, doors and small parts","Electronics","Screws and pins"],defG=()=>GN.map((l,i)=>({l,open:i<2,k:P.filter(p=>p.g==i).map(p=>p.n)})).filter(g=>g.k.length),LS="ps2v-groups";
+const byN=Object.fromEntries(P.map(p=>[p.n,p])),GN=["Case","Buttons, doors and small parts","Electronics","Screws, spring and other bought parts"],defG=()=>GN.map((l,i)=>({l,open:i<2,k:P.filter(p=>p.g==i).map(p=>p.n)})).filter(g=>g.k.length),LS="ps2v-groups-2";
 const pts=n=>typeof n=="string"?[byN[n]].filter(Boolean):n.k.flatMap(pts),allG=(L=G,d=0,o=[])=>{for(const n of L)if(n.k){o.push([n,d]);allG(n.k,d+1,o)}return o},homeOf=(n,L=G)=>{if(L.includes(n))return L;for(const c of L)if(c.k){const r=homeOf(n,c.k);if(r)return r}return null};
 const keep=()=>{try{localStorage.setItem(LS,JSON.stringify(G))}catch(e){}},load=()=>{let g;try{g=JSON.parse(localStorage.getItem(LS))}catch(e){}if(!Array.isArray(g))return defG();const seen=new Set,ok=L=>L.filter(n=>typeof n=="string"?byN[n]&&!seen.has(n)&&seen.add(n):n&&Array.isArray(n.k)).map(n=>n.k?{l:String(n.l||"Group"),cus:!!n.cus,open:!!n.open,k:ok(n.k)}:n);g=ok(g);
  for(const p of P)if(!seen.has(p.n))(g.find(n=>n.l==GN[p.g])||{k:g}).k.push(p.n);return g}; // a part that is new in the model goes to its default group
