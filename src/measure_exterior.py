@@ -1,10 +1,10 @@
-"""Cotas externas do SCPH-90001: ajuste em bloco das 4 fotos (Wikimedia, dominio publico, Evan-Amos: Sony-PlayStation-2-90001-Console-{FL,FR,BL,BR}).
-X 0..230 esq->dir, Y 0..152 frente->tras, Z 0..28 baixo->cima. Escala: dimensoes oficiais da Sony (priori +-0,5 mm em profundidade e altura)."""
+"""Outer dimensions of the SCPH-90001: bundle adjustment of 4 photos (Wikimedia, public domain, Evan-Amos: Sony-PlayStation-2-90001-Console-{FL,FR,BL,BR}).
+X 0..230 left->right, Y 0..152 front->back, Z 0..28 bottom->top. Scale: official Sony dimensions (prior +-0.5 mm in depth and height)."""
 import numpy as np
 from scipy.optimize import least_squares
 from scipy.spatial.transform import Rotation as R
 W,H=4300,2500
-# niveis incognitos: nome -> (chute, sigma da priori)
+# unknown levels: name -> (guess, prior sigma)
 LV=dict(D=(152,.5),zt=(28,.3),z1=(25.6,3),r1t=(22,3),r1b=(19.5,3),r2t=(15.3,3),r2b=(12.6,3),zb=(0,.3),xbl=(.5,2),xbr=(212,3),yfb=(4,3),ybr=(151,3),xgr=(227.5,3),yg=(151,3))
 L="zt z1 r1t r1b r2t r2b".split()
 def col(x,y,us,ls=L): return [(u,(x,y,l)) for u,l in zip(us,ls) if u]
@@ -39,5 +39,5 @@ if __name__=="__main__":
     s=solve(); x=s.x; C,g=split(x); np.savez("cams.npz",x=x)
     J=np.linalg.pinv(s.jac.T@s.jac); sd=np.sqrt(np.diag(J))[-len(N):]
     for k in K:
-        e=proj(C[k],g,P3(x,k))-UV[k]; print(k,"rms %.1f px"%np.sqrt((e**2).sum(1).mean()),"centro",C[k][6:].round(2)*100,"pior",[(V[k][i][1],e[i].round(0).tolist()) for i in np.argsort(-(e**2).sum(1))[:3]])
+        e=proj(C[k],g,P3(x,k))-UV[k]; print(k,"rms %.1f px"%np.sqrt((e**2).sum(1).mean()),"centre",C[k][6:].round(2)*100,"worst",[(V[k][i][1],e[i].round(0).tolist()) for i in np.argsort(-(e**2).sum(1))[:3]])
     print("f %.0f px k1 %.3f"%(g[0]*1e4,g[1])); print({n:(round(v,2),round(q,2)) for n,v,q in zip(N,x[-len(N):],sd)})

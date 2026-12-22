@@ -1,23 +1,23 @@
-"""Cotas de cada janela/botao/grade com as cameras de measure_exterior.py (rode-o antes)."""
+"""Dimensions of every window/button/grille with the cameras from measure_exterior.py (run it first)."""
 import numpy as np
 from measure_exterior import *
 x=np.load("cams.npz")["x"]; C,g=split(x); d=dict(zip(N,x[-len(N):])); YF,YR=d["yfb"],d["ybr"]
 def q(n,k,ax,val,*uv): 
     a=np.array([hit(C[k],g,u,ax,val) for u in uv]); i=[j for j in(0,1,2) if j!=ax]; print(f"{n:9s}",*[f"({p[i[0]]:.2f},{p[i[1]]:.2f})" for p in a])
 if __name__=="__main__":
-    print("frente (x,z)")
+    print("front (x,z)")
     q("CTRL1","FL",1,YF,(417,1347),(907,1482),(417,1432),(907,1568)); q("CTRL2","FL",1,YF,(1004,1517),(1498,1656),(1004,1605),(1498,1742))
     q("CTRL1fr","FR",1,YF,(1242,2110),(1242,2207))
     for y in(1.5,3.): q(f"MC1 y{y}","FL",1,y,(396,1196),(903,1342),(396,1281),(903,1423)); q(f"MC2 y{y}","FL",1,y,(985,1367),(1496,1508),(985,1455),(1496,1596))
     q("USB1","FL",1,YF,(1632,1705),(1792,1752),(1632,1770),(1792,1815)); q("USB2","FL",1,YF,(1940,1798),(2103,1836),(2103,1904))
     q("EJECT","FL",1,0,(1543,1602),(1805,1680),(1543,1572)); q("POWER","FL",1,0,(2812,1972),(3090,2050),(2812,1938)); q("IR","FL",1,YF,(2813,2040),(2903,2068),(2903,2147),(2813,2125))
-    print("tras (x,z)")
+    print("back (x,z)")
     for n,u in dict(RJ=[(1668,1622),(1877,1678),(1877,1830),(1665,1772)],OPT=[(1933,1720),(2055,1755),(2055,1870),(1933,1835)],AV=[(2110,1785),(2386,1862),(2383,1958),(2110,1875)],AC=[(2638,1865),(2922,1947),(2915,2150),(2633,2068)],EXH=[(1972,1640),(2490,1778),(2490,1855),(1972,1715)],DIV=[(2072,1700),(2182,1730),(2290,1762),(2395,1790)],PAIN_E=[(2952,1987),(2952,2030)],PAIN_D=[(1633,1612),(1633,1655)],FENDA=[(400,1200),(600,1255),(1540,1512),(1628,1540)]).items(): q(n,"BR",1,YR,*u)
-    q("seam","FL",2,d["zt"],(1496,1480),(1508,1482)); q("seam_tras","BR",2,d["zt"],(1950,1597),(1965,1601))
-    print("grade esquerda (y,z): furo do fundo e da frente"); q("fundo","FR",0,d["xbl"],(303,1198),(317,1235),(304,1240),(319,1280),(305,1282),(318,1318)); q("frente","FR",0,d["xbl"],(1151,2080),(1166,2127),(1151,2126),(1166,2168),(1151,2172),(1166,2210))
+    q("seam","FL",2,d["zt"],(1496,1480),(1508,1482)); q("seam_back","BR",2,d["zt"],(1950,1597),(1965,1601))
+    print("left grille (y,z): rear and front hole"); q("rear","FR",0,d["xbl"],(303,1198),(317,1235),(304,1240),(319,1280),(305,1282),(318,1318)); q("front","FR",0,d["xbl"],(1151,2080),(1166,2127),(1151,2126),(1166,2168),(1151,2172),(1166,2210))
     q("PCB","BL",0,d["xbr"],(1400,2055),(1415,2062),(1415,2110),(1400,2150)); 
     q("sony","FR",2,d["zt"],(400,1025),(668,935)); 
     from measure_bottom import S; D=[(d["xbl"],YR),(d["xbr"],YR),(d["xbr"],YF),(d["xbl"],YF)]; A=[]
     for (u,v),(a,b) in zip(S,D): A+=[[u,v,1,0,0,0,-a*u,-a*v,-a],[0,0,0,u,v,1,-b*u,-b*v,-b]]
     Hm=np.linalg.svd(np.array(A,float))[2][-1].reshape(3,3); f=lambda *p:(lambda r:(r[:2]/r[2]).round(2).tolist())(Hm@[*p,1])
-    print("fundo ext",{n:f(*p) for n,p in dict(RR=(313,195),RC=(852,278),RL=(1700,214),FR=(348,987),FC=(876,1069),FL=(1735,940),ga=(1370,344),gb=(1458,770),peR=(257,1140),peL=(1745,1146),sqRR=(275,158),sqRR2=(336,217)).items()})
+    print("outer bottom",{n:f(*p) for n,p in dict(RR=(313,195),RC=(852,278),RL=(1700,214),FR=(348,987),FC=(876,1069),FL=(1735,940),ga=(1370,344),gb=(1458,770),peR=(257,1140),peL=(1745,1146),sqRR=(275,158),sqRR2=(336,217)).items()})

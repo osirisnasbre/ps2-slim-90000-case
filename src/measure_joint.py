@@ -1,16 +1,16 @@
-"""Ajuste conjunto dos furos da placa GH-072: 3 fotos + reguas de norma. Da posicao e margem (1 sigma) de cada furo."""
+"""Joint fit of the GH-072 board holes: 3 photos + standard-pitch rulers. Gives position and margin (1 sigma) of each hole."""
 import numpy as np
 from scipy.optimize import least_squares
 from measure_pitch import F,MM,G
-# reguas extras na GH-072: distancia total em mm, 2 pontos em pixels, sigma relativo (USB-A: pinos externos 7,0; conector 2,0; SOP-8 1,27)
+# extra rulers on the GH-072: total distance in mm, 2 points in pixels, relative sigma (USB-A: outer pins 7.0; connector 2.0; SOP-8 1.27)
 EX=[(7.,(3457,3780),205.1,0,.006),(7.,(4186,3780),203.7,0,.006),(10.,(4691,3644),290.5,0,.005),(3.81,(3295,1013),110.8,0,.01),(3.81,(3295,865),111.1,0,.01),(3.81,(2143,1827),110.3,1,.01),(3.81,(2269,1827),110.2,1,.01)]
-# contorno e pinos USB da GH-072 em pixels
+# GH-072 outline and USB pins in pixels
 CT=dict(dir_tras=(5577,374),dir_frente=(5590,3898),esq_tras=(1880,256),dente=(1914,3343),r1=(681,3343),r2=(581,3519),r3=(301,3519),t1=(3938,251),t2=(4018,537),t3=(4280,673),t4=(4661,673),t5=(4661,376),usb1=(3457,3780),usb2=(4186,3780))
-N=["S1","S2","S3","S4","S5","S6","S7","gnd","pino","frente","grande"]; I={n:i for i,n in enumerate(N)}
-IFX=dict(S1=(586,335),S2=(1421,327),S3=(1049,550),S4=(591,835),S5=(1165,861),S6=(1431,853),S7=(882,972),gnd=(1053,347),pino=(1431,1081),frente=(1035,1082))   # foto iFixit, 1900 px
+N=["S1","S2","S3","S4","S5","S6","S7","gnd","pin","front","big"]; I={n:i for i,n in enumerate(N)}
+IFX=dict(S1=(586,335),S2=(1421,327),S3=(1049,550),S4=(591,835),S5=(1165,861),S6=(1431,853),S7=(882,972),gnd=(1053,347),pin=(1431,1081),front=(1035,1082))   # iFixit photo, 1900 px
 V=[(f["h"],f["r"],np.array(f["c"]),3000.,.0015) for f in F.values()]+[(IFX,[],np.array((950,712)),1000.,.0022)]
-g0=np.array([G.get(n,(61.,-36.) if n=="frente" else (71.,-8.)) for n in N],float)
-def cam(p):                                         # escala, giro, x, y, inclinacao(2): pixels quadrados, sem cisalhamento
+g0=np.array([G.get(n,(61.,-36.) if n=="front" else (71.,-8.)) for n in N],float)
+def cam(p):                                         # scale, rotation, x, y, tilt(2): square pixels, no shear
     a,b=p[0],p[1]; return np.array([[a,b,p[2]],[b,-a,p[3]],[p[4],p[5],1.]])
 def proj(p,X,c,L):
     q=np.c_[X/100,np.ones(len(X))]@cam(p).T; q=q[:,:2]/q[:,2:]; r2=(q**2).sum(1,keepdims=True); return c+L*q*(1+p[6]*r2)
@@ -19,8 +19,8 @@ def inv(p,uv,c,L):
     for _ in range(12): u=q/(1+p[6]*(u**2).sum(1,keepdims=True))
     X=np.c_[u,np.ones(len(u))]@np.linalg.inv(cam(p)).T; return X[:,:2]/X[:,2:]*100
 def res(z,col=True,drop=()):
-    X=z[:22].reshape(-1,2); o=[X[3]/.01,[(X[0,0])/(.1 if col else .01)]]      # origem S4; coluna S1-S4 define o eixo Y
-    if col: o.append(np.array([X[1,0]-X[5,0],X[8,0]-X[5,0]])/.1)               # S2, S6 e pino na mesma coluna (projeto de placa)
+    X=z[:22].reshape(-1,2); o=[X[3]/.01,[(X[0,0])/(.1 if col else .01)]]      # origin S4; column S1-S4 defines the Y axis
+    if col: o.append(np.array([X[1,0]-X[5,0],X[8,0]-X[5,0]])/.1)               # S2, S6 and pin in the same column (board design)
     for k,(h,R,c,L,s) in enumerate(V):
         p=z[22+7*k:29+7*k]; n=[i for i in h if i in I]
         o.append(((proj(p,X[[I[i] for i in n]],c,L)-np.array([h[i] for i in n]))/(s*L)).ravel()); o.append([p[6]/.02,p[4]/.05,p[5]/.05])
@@ -42,9 +42,9 @@ def solve(z0=None,**k):
 if __name__=="__main__":
     s=solve(); X=s.x[:22].reshape(-1,2); dof=len(s.fun)-len(s.x); q=2*s.cost/dof; C=np.linalg.inv(s.jac.T@s.jac)*max(q,1); sd=np.sqrt(np.diag(C))[:22].reshape(-1,2)
     alt=[solve(s.x,**k).x[:22].reshape(-1,2) for k in (dict(col=False),dict(drop="v"),dict(drop="m"),dict(drop="t"),dict(drop="a"),dict(drop="q"))]
-    print("chi2/gl %.2f, %s, %d passos"%(q,s.status,s.nfev))
+    print("chi2/dof %.2f, %s, %d steps"%(q,s.status,s.nfev))
     for i,n in enumerate(N):
         r=np.ptp([X[i]]+[a[i] for a in alt],axis=0); m=np.array(G[n]) if n in G else None
-        print(f"{n:7s} {X[i].round(2)}  +-{sd[i].round(2)}  varia {r.round(2)} trocando regua"+(f"  modelo {m.round(2)} dif {(X[i]-m).round(2)}" if m is not None else ""))
+        print(f"{n:7s} {X[i].round(2)}  +-{sd[i].round(2)}  varies {r.round(2)} when swapping rulers"+(f"  model {m.round(2)} diff {(X[i]-m).round(2)}" if m is not None else ""))
     Y=inv(s.x[22:29],np.array(list(CT.values())),V[0][2],V[0][3])
     for n,y in zip(CT,Y): print("  ",n,y.round(2))

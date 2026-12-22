@@ -1,4 +1,4 @@
-"""Solidos + malhas, com cache por hash das fontes."""
+"""Solids + meshes, cached by a hash of the sources."""
 import sys,pathlib,hashlib,json,numpy as np,manifold3d as m3,cadquery as cq
 H=pathlib.Path(__file__).parent
 def mani(w):
@@ -9,10 +9,10 @@ def mani(w):
     return r
 def _m(k,w):
     try: return mani(w)
-    except Exception as e: raise RuntimeError(f"{k}: {e}; validos {[x.isValid() for x in w.solids().vals()]}")
-def _save(job,d):   # base e superior sao as lentas: um processo para cada
+    except Exception as e: raise RuntimeError(f"{k}: {e}; valid {[x.isValid() for x in w.solids().vals()]}")
+def _save(job,d):   # base and upper are the slow ones
     import case,hardware
-    W={"base":lambda:{"base":case.foot_holes(case.base())},"upper":lambda:{"carcaca_superior":case.upper()},"rest":lambda:{**case.parts(),**case.fasteners(),**{"hw_"+k:v for k,v in hardware.build().items()}}}[job]()
+    W={"base":lambda:{"base":case.foot_holes(case.base())},"upper":lambda:{"upper_shell":case.upper()},"rest":lambda:{**case.parts(),**case.fasteners(),**{"hw_"+k:v for k,v in hardware.build().items()}}}[job]()
     for k,w in W.items(): cq.Compound.makeCompound(w.solids().vals()).exportBrep(f"{d}/{k}.brep")
     return list(W)
 def load():
@@ -22,6 +22,6 @@ def load():
     else:
         import case,hardware
         d.mkdir(parents=True,exist_ok=True)
-        names=[_save(j,str(d)) for j in("base","upper","rest")]   # um de cada vez: em paralelo ja derrubou um PC de 8 GB
+        names=[_save(j,str(d)) for j in("base","upper","rest")]   # one at a time: in parallel this ran an 8 GB PC out of memory
         n.write_text(json.dumps(sum(names,[]))); return load()
     return W,{k:_m(k,w) for k,w in W.items()}

@@ -1,10 +1,10 @@
 import cadquery as cq
-"""Envelopes do hardware original. Volumes de espaco reservado para verificar folgas; NAO sao modelos metrologicos."""
+"""Envelopes of the original hardware: reserved volumes for clearance checks, NOT metrology-grade models."""
 from parameters import P as PN,BR as P,K
 from util import *
 _prism=prism
 def build():
-    H={}; prism=lambda p,a,b: _prism([(x*.988,y) for x,y in p],a,b)      # blindagem: mesma correcao de largura da placa
+    H={}; prism=lambda p,a,b: _prism([(x*.988,y) for x,y in p],a,b)      # shield: same width correction as the board
     cx,cy=P.disc_center; b=P.ctrl_block
     sh=prism([(3,76.5),(41,76.5),(41,66),(70,66),(70,76.3),(118,76.3),(118,-9.6),(76,-9.6),(66,-9.8),(60,-13),(3.4,-13.6)],.4,4.45).cut(prism([(4,75.5),(40,75.5),(40,65),(71,65),(71,75.3),(117,75.3),(117,-8.6),(76,-8.6),(66,-8.8),(60,-12),(4.4,-12.6)],0,3.65))
     H["shield"]=sh.cut(box(64,72.5,66,77,0,9)).cut(cyl(26,54.5,0,9,16)).cut(cyl(73.4,-4.5,0,9,6.2))
@@ -23,7 +23,7 @@ def build():
     H["sled_motor"]=ycyl(65,80,139,10.4,7.4)
     H["bumper"]=box(81.5,118,71,89.5,8.3,15).cut(cyl(cx,cy,0,30,63.2))
     H["battery"]=cyl(73.7,-23.8,.02,4.8,11.8)
-    H={k:cq.Workplane(obj=cq.Compound.makeCompound([x.scale(K) for x in w.solids().vals()])) for k,w in H.items()}   # corrige a escala das fotos
+    H={k:cq.Workplane(obj=cq.Compound.makeCompound([x.scale(K) for x in w.solids().vals()])) for k,w in H.items()}   # fix the photo scale
     P_=PN; b=P_.ctrl_block; pcb=_prism(P_.pcb_outline,-P_.pcb_t-.05,.05)
     H["dampers"]=compound([cyl(x,y,P_.damper_top_z-P_.damper_h+.02,P_.damper_top_z,P_.damper_d/2).cut(cyl(x,y,-5,20,P_.damper_pin_d/2+.2)) for x,y in P_.dampers])
     for x,y in P_.dampers: H["drive_plate"]=H["drive_plate"].cut(cyl(x,y,0,20,4.9))
@@ -36,16 +36,16 @@ def build():
     for n,y in (("av",75.5),("optical_out",78.5),("rj45",67.5)): c=getattr(P_,n); H[n]=box(c[0],c[1],y,90.6,.06,c[3]).union(box(c[0],c[1],90.5,93,max(c[2],.06),c[3]))
     i=P_.inlet; t=P_.psu_top_z; H["inlet"]=box(i[0],i[1],78.7,93,i[2],i[3]); H["psu_pcb"]=H["psu_pcb"].cut(box(i[0]-.1,i[1]+.1,78.6,93,-9,30)); H["psu_solder"]=H["psu_solder"].cut(box(i[0]-.1,i[1]+.1,78.6,93,-9,30))
     y=P_.sensor_pcb_y; s=P_.power_sw
-    # faces reais dos conectores, tiradas das fotos (so rebaixos: nao mudam o espaco ocupado)
+    # real connector faces, from photos (recesses only: the occupied space does not change)
     c=P_.rj45; H["rj45"]=H["rj45"].cut(box(c[0]+2.5,c[1]-2.7,82,99,2.6,9.2)).cut(box(c[0]+5.5,c[1]-5.7,82,99,9.1,11.2))
     c=P_.optical_out; H["optical_out"]=H["optical_out"].cut(box(c[0]+1.6,c[1]-1.6,91,99,c[2]+1.4,c[3]-1.6).cut(box(c[0]+3,c[1]-3,80,92.4,c[2]+2.8,c[3]-3)))
     c=P_.av; H["av"]=H["av"].cut(box(c[0]+2,c[1]-2,86,99,c[2]+1.7,c[3]-1.7)).union(box(c[0]+3,c[1]-3,85.9,91.8,c[2]+4.6,c[2]+5.6))
     xm,zm=(i[0]+i[1])/2,(i[2]+i[3])/2-.6; o=fuse(ycyl(82,99,xm-4.3,zm,4.4),ycyl(82,99,xm+4.3,zm,4.4),box(xm-4.3,xm+4.3,82,99,zm-3.2,zm+3.2)); H["inlet"]=H["inlet"].cut(o).union(fuse(*[ycyl(81.9,91.5,xm+k*4.3,zm,1.2) for k in(1,-1)]))
     a=P_.av; q=P_.battery if hasattr(P_,"battery") else (72.2,-23.3); H["fan"]=H["fan"].cut(box(a[0]-.4,a[1]+.4,75.1,95,0,a[3]+.3)).cut(cyl(fx,fy,P_.fan_z[1]-.3,30,8.2).cut(cyl(fx,fy,15,30,7.6)))
-    for n in("optical_out","rj45"): b_=H[n].val().BoundingBox(); H["fan"]=H["fan"].cut(box(b_.xmin-.4,b_.xmax+.4,b_.ymin-.4,95,0,b_.zmax+.3))     # caracol da ventoinha desvia dos conectores
+    for n in("optical_out","rj45"): b_=H[n].val().BoundingBox(); H["fan"]=H["fan"].cut(box(b_.xmin-.4,b_.xmax+.4,b_.ymin-.4,95,0,b_.zmax+.3))     # fan volute avoids the connectors
     H["drive_plate"]=H["drive_plate"].cut(box(128.6,143.6,63.2,78.7,0,20)); H["bumper"]=H["bumper"].cut(box(79,121.2,60,71.4,0,12.6))
-    H["battery"]=fuse(box(q[0]-11.6,q[0]+11.6,q[1]-3,q[1]+3,.02,1.5),box(q[0]-11.6,q[0]-10.2,q[1]-3,q[1]+3,.02,4.0),box(q[0]+10.2,q[0]+11.6,q[1]-3,q[1]+3,.02,4.0),cyl(*q,1.4,4.6,10.0))      # CR2032: 20,0 x 3,2 (IEC 60086)
-    H["ctrl_block"]=H["ctrl_block"].cut(compound([ycyl(-53,-50.8,x0+d,-.2,1.15) for x0 in(-57.65,-8.55) for d in(4.4,8.1,11.9,16.,20.,24.1,27.9,31.8,35.8)]))      # 9 pinos por entrada, 3 grupos de 3
+    H["battery"]=fuse(box(q[0]-11.6,q[0]+11.6,q[1]-3,q[1]+3,.02,1.5),box(q[0]-11.6,q[0]-10.2,q[1]-3,q[1]+3,.02,4.0),box(q[0]+10.2,q[0]+11.6,q[1]-3,q[1]+3,.02,4.0),cyl(*q,1.4,4.6,10.0))      # CR2032: 20.0 x 3.2 (IEC 60086)
+    H["ctrl_block"]=H["ctrl_block"].cut(compound([ycyl(-53,-50.8,x0+d,-.2,1.15) for x0 in(-57.65,-8.55) for d in(4.4,8.1,11.9,16.,20.,24.1,27.9,31.8,35.8)]))      # 9 pins per port, 3 groups of 3
     H["sensor_pcb"]=fuse(box(128.4,136.2,y,y+1.2,-2.4,8),box(136.1,144.4,y,y+1.2,-2.4,16.8),box(144.3,162.4,y,y+1.2,9.8,16.8),box(138.8,145.4,-49.4,y,-3,3.5),box(s[0]-3,s[0]+3,P_.power_sw_y,y,s[1]-2.8,s[1]+2.8))
     cx,cy=P_.disc_center; H["disc"]=cyl(cx,cy,P_.disc_seat_z+.01,P_.disc_seat_z+P_.disc_t,P_.disc_d/2).cut(cyl(cx,cy,0,30,7.5))
     return H

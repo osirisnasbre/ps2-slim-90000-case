@@ -5,4 +5,4 @@
 *.npz binary
 *.npy binary
 *.step -diff linguist-generated
-visualizador.html -diff linguist-generated
+viewer.html -diff linguist-generated
