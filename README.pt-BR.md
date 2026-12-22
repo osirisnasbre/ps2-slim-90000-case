@@ -8,6 +8,8 @@ Réplica da carcaça original (230 × 152 × 28 mm com os pés), sem logotipos. 
 
 **[Baixar tudo em ZIP](https://github.com/osirisnasbre/ps2-slim-90000-case/releases/latest)**
 
+Também há uma **[versão com slot de HD](hdd_version/README.pt-BR.md)**.
+
 **Ainda não foi impressa nem montada de verdade.** Encaixe e montagem foram testados só no computador. Imprima o teste antes.
 
 ## O que tem aqui
@@ -16,6 +18,7 @@ Réplica da carcaça original (230 × 152 × 28 mm com os pés), sem logotipos. 
 | `3MF/` | mesas prontas para imprimir, uma pasta por tamanho de impressora |
 | `STL/` | peças avulsas; `STL/split/` são as cortadas para mesas pequenas |
 | `STEP/` | para editar no FreeCAD, Fusion 360, SolidWorks etc. |
+| `hdd_version/` | a versão com slot de HD, com arquivos e guia próprios |
 | `images/` | desenho de cada mesa e comparações |
 | `src/` | código em Python (CadQuery) que gera tudo |
 | `viewer.html` | modelo 3D interativo: baixe e abra no navegador, funciona sem internet |
@@ -85,6 +88,7 @@ As peças marcadas "spare" (reserva) são cópias das que mais podem quebrar. Os
 - Antes de imprimir, olhe a prévia das camadas: nenhum trecho pode começar no ar.
 
 ## Além das peças impressas
+**[Lista completa com imagens, tamanhos e modelos](PARTS.pt-BR.md)**. Resumo:
 - 6 parafusos do gabinete: os originais (13 mm), se o furo de 2,5 mm servir (teste no cupom), ou M3 × 12.
 - Os parafusos originais da placa e da fonte.
 - 2 pinos de aço de 2 mm: um com 18 mm e outro com 24 mm (dobradiça).

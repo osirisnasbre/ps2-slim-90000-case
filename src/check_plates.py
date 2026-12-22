@@ -1,8 +1,9 @@
 """Reads the generated 3MF files: closed mesh, part resting on the bed, inside the area, not touching its neighbour."""
-import zipfile,pathlib,numpy as np,xml.etree.ElementTree as ET
+import zipfile,numpy as np,xml.etree.ElementTree as ET
 from collections import Counter
+from model import ROOT
 q="{http://schemas.microsoft.com/3dmanufacturing/core/2015/02}"; bad=0
-for p in sorted((pathlib.Path(__file__).resolve().parent.parent/"3MF").rglob("*.3mf")):
+for p in sorted((ROOT/"3MF").rglob("*.3mf")):
     bed=np.array(p.parent.name.split("_")[1].split("x"),float); r=ET.fromstring(zipfile.ZipFile(p).read("3D/3dmodel.model")); M={}; B=[]; closed=True
     for o in r.iter(q+"object"):
         M[o.get("id")]=np.array([[float(v.get(k)) for k in "xyz"] for v in o.iter(q+"vertex")]); c=Counter()

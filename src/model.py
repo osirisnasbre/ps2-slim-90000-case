@@ -1,6 +1,7 @@
 """Solids + meshes, cached by a hash of the sources."""
-import sys,pathlib,hashlib,json,numpy as np,manifold3d as m3,cadquery as cq
-H=pathlib.Path(__file__).parent
+import os,sys,pathlib,hashlib,json,numpy as np,manifold3d as m3,cadquery as cq
+H=pathlib.Path(__file__).parent; HDD=os.environ.get("PS2_HDD")=="1"      # PS2_HDD=1: version with the drive bay (hdd.py)
+ROOT=H.resolve().parent/("hdd_version" if HDD else "")
 def mani(w):
     r=None
     for s in w.solids().vals():
@@ -15,10 +16,16 @@ def _save(job,d):   # base and upper are the slow ones
     W={"base":lambda:{"base":case.foot_holes(case.base())},"upper":lambda:{"upper_shell":case.upper()},"rest":lambda:{**case.parts(),**case.fasteners(),**{"hw_"+k:v for k,v in hardware.build().items()}}}[job]()
     for k,w in W.items(): cq.Compound.makeCompound(w.solids().vals()).exportBrep(f"{d}/{k}.brep")
     return list(W)
-def load():
+def load(hdd=HDD):
     src=b"".join((H/f).read_bytes() for f in("parameters.py","util.py","hardware.py","case.py"))+((H/"measured.json").read_bytes() if (H/"measured.json").exists() else b"")
+    if hdd: src+=(H/"hdd.py").read_bytes()
     d=pathlib.Path(H/"cache"/hashlib.sha1(src).hexdigest()[:10]); n=d/"n.json"
     if n.exists(): W={k:cq.importers.importBrep(str(d/f"{k}.brep")) for k in json.loads(n.read_text())}
+    elif hdd:
+        import hdd as h
+        W=h.apply(load(False)[0]); d.mkdir(parents=True,exist_ok=True)
+        for k,w in W.items(): cq.Compound.makeCompound(w.solids().vals()).exportBrep(str(d/f"{k}.brep"))
+        n.write_text(json.dumps(list(W)))
     else:
         import case,hardware
         d.mkdir(parents=True,exist_ok=True)

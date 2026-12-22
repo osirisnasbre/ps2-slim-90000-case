@@ -7,13 +7,14 @@ vol=lambda a,b:(a^b).volume() if near(a,b) else 0.
 def hit(t,a,b,n1,n2):
     v=vol(a,b)
     if v>.05: l,h=bb(a^b); F.append(f"{t}: {n1} x {n2} {v:.2f} mm3 {l.round(1).tolist()} {h.round(1).tolist()}")
-SELF={("screws_case","upper_shell"),("screws_bracket","upper_shell"),("screw_lid_switch","disc_lid")}
+SELF={("screws_case","upper_shell"),("screws_bracket","upper_shell"),("screw_lid_switch","disc_lid"),("screws_hdd_long","upper_shell"),("screws_hdd_lip","base"),("screws_support","upper_shell"),("screws_hdd_drive","hw_hdd")}
 for n in M:
     if not n.startswith("hw_") and not n.startswith(("screw","paint")) and n!="hinge_pins":
         k=W[n].solids().size(); ok=all(s.isValid() for s in W[n].solids().vals())
         if k!=1 or not ok: F.append(f"{n}: {k} solids {[round(s.Volume(),1) for s in W[n].solids().vals()]} valid={ok}")
 for a,b in itertools.combinations(M,2):
     if a=="base" and b[:10]=="foot_cover" and vol(M[a],M[b])<.15: continue        # press-fit ribs of the feet, on purpose
+    if {a,b} in({"hdd_body","screws_hdd_long"},{"support_1","screws_support"},{"support_2","screws_support"}) and vol(M[a],M[b])<2.1: continue   # .2 mm printed skin that the screw breaks, on purpose
     if a[:3]==b[:3]=="hw_" or (b,a) in SELF or (a,b) in SELF or "hw_disc" in(a,b) and "hw_spindle" in(a,b): continue
     hit("assembled",M[a],M[b],a,b)
 rot=lambda m,t,y,z:m.translate((0,-y,-z)).rotate((-t,0,0)).translate((0,y,z))

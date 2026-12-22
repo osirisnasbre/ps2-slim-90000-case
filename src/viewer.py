@@ -1,7 +1,7 @@
 """python viewer.py -> ../viewer.html (single file, works offline). New part names are picked up automatically, with defaults."""
 import base64,json,pathlib,re,sys,numpy as np,case
 from parameters import P
-from model import load
+from model import load,ROOT,HDD
 g=lambda n,d:getattr(case,n,d)
 X0,X1,Y0,Y1,ZB,ZT=[g(n,d) for n,d in zip("X0 X1 Y0 Y1 ZB ZT".split(),(-62.5,167.5,-57,95,-6,22))]; ZS,ZL,XS=g("ZS",6.6),g("ZL",19.7),g("XS",33.9)
 C=np.array([115.,76.,14.]); O=np.array([X0,Y0,ZB])+C                                    # scene centre; outer dimensions = scene + C
@@ -18,7 +18,13 @@ T={"base":("Bottom shell","The bottom of the console. Holds the board, the power
  "lid_latch":("Lid latch","Keeps the lid closed. The button pushes it and the lid is released.",K2,(0,-14,104),SEM),"latch_bracket":("Latch bracket","Keeps the latch and its spring in place.",K2,(0,0,92),SEM),
  "hinge_pins":("Hinge pins","The lid turns on them.",K3,(0,28,155),"Not printed: 2 mm steel."),"screws_case":("Case screws","Join the bottom shell to the upper shell.",K3,(0,0,-28),"Not printed."),
  "screws_bracket":("Latch bracket screws","Fix the latch bracket to the upper shell.",K3,(0,0,80),"Not printed."),"screw_lid_switch":("Lid switch screw","Tells the console that the lid is closed.",K3,(0,0,165),"Not printed.")}
-HW=dict(pcb=("Motherboard","The main board, with the console's chips.","#0d3a22",BOARD),shield=("Motherboard metal shield","Blocks interference and spreads the heat.","#a9adb0",METAL),
+T.update({"hdd_body":("Drive bay","Holds the drive drawer. Screwed to the bottom of the console.",K1,(0,0,-75),"Outer face on the bed. Supports only under the lip."),
+ "hdd_drawer":("Drive drawer","Slides out at the front. The drive is screwed to it.",K2,(0,-150,-75),"Flat. "+SEM),
+ "support_1":("Support, front","Keeps the console level when it lies flat. Removable.",K1,(0,0,-45),SEM),"support_2":("Support, rear","Keeps the console level when it lies flat. Removable.",K1,(0,0,-45),SEM),
+ "screws_support":("Support screws","Hold the supports and the case together.",K3,(0,0,-80),"Not printed: 2 M3 x 16."),
+ "screws_hdd_long":("Long bay screws","Go through the bay and hold bay and case together.",K3,(0,0,-115),"Not printed: 2 M3 x 35."),"screws_hdd_lip":("Bay lip screws","Hold the lip of the bay to the bottom shell.",K3,(0,0,-90),"Not printed: 2 M3 x 8."),
+ "screws_hdd_drive":("Drive screws","Join the drive to the drawer.",K3,(0,-150,-95),"Not printed: 4 countersunk M3 x 4.")})
+HW=dict(hdd=("2.5\" drive (HDD or SSD)","Stores the games. Connects over USB.","#8f9498",METAL),pcb=("Motherboard","The main board, with the console's chips.","#0d3a22",BOARD),shield=("Motherboard metal shield","Blocks interference and spreads the heat.","#a9adb0",METAL),
  psu_pcb=("Power supply board","Converts mains power for the console. Holds a charge even when unplugged.","#6b4a1f",BOARD),psu_parts=("Power supply components","The parts mounted on the power supply board.","#3a3d42",BOARD),psu_solder=("Power supply solder joints","The solder side of the power supply board.","#9a9da0",METAL),
  fan=("Fan","Pushes the hot air out.","#17181a",SATIN),drive_plate=("Disc drive chassis","The metal base that holds the drive.","#8f9498",METAL),spindle=("Disc motor","The disc sits on it and spins.","#74787c",METAL),
  lens_carriage=("Lens (laser)","Reads the disc. Moves from the centre to the edge.","#26282b",SATIN),guide_rod=("Lens rail","The lens slides along it.","#c4c7ca",METAL),lead_screw=("Lens drive screw","Turns and pushes the lens.","#c4c7ca",METAL),sled_motor=("Lens motor","Turns the screw that moves the lens.","#85898d",METAL),
@@ -34,6 +40,7 @@ def joint(n):
     return "lid" if re.match("disc_lid|screw_lid_switch",n) else "disc" if n=="hw_disc" else ""
 def info(n,z0):
     j=joint(n); like={"eject":"eject_button","power":"power_reset_button","mc1":"mc_door_1","mc2":"mc_door_2","lid":"disc_lid"}.get(j); nice=re.sub("^hw_","",n).replace("_"," ").capitalize()
+    if n=="hw_hdd": return HW["hdd"][:3]+((0,-150,-55),"Bought separately.")
     if n.startswith("hw_"): l,q,c,_=HW.get(n[3:],(nice,"","#3a3d42",BOARD)); return l,q,c,(0,0,24+3*(z0-ZB)),"Original console part. Simplified drawing."
     if n in T: return T[n]
     k=re.sub(r"\D","",n)
@@ -79,5 +86,5 @@ def main():
     D=b"".join(x.tobytes() for x in vb)+b"".join(x.tobytes() for x in ib)+b"".join(x.tobytes() for x in lb)
     h=pathlib.Path(__file__).with_name("viewer_template.html").read_text()
     for k,x in dict(PARTS=parts,JOINTS=J,COUNTS=[nv,ni,nl]).items(): h=h.replace(f"__{k}__",json.dumps(x,ensure_ascii=False))
-    o=pathlib.Path(sys.argv[1] if len(sys.argv)>1 else "../viewer.html"); o.write_text(h.replace("__DATA__",base64.b64encode(D).decode())); print(len(parts),"parts",ni//3,"triangles",nv,"vertices",nl//2,"edges",o.stat().st_size//1024,"KB")
+    o=pathlib.Path(sys.argv[1] if len(sys.argv)>1 else ROOT/"viewer.html"); o.write_text(h.replace("__DATA__",base64.b64encode(D).decode())); print(len(parts),"parts",ni//3,"triangles",nv,"vertices",nl//2,"edges",o.stat().st_size//1024,"KB")
 if __name__=="__main__": main()

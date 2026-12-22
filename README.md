@@ -8,6 +8,8 @@ Replica of the original case (230 × 152 × 28 mm with feet), without logos. It 
 
 **[Download everything as a ZIP](https://github.com/osirisnasbre/ps2-slim-90000-case/releases/latest)**
 
+There is also a **[version with a hard drive bay](hdd_version/README.md)**.
+
 **It has not been printed or assembled for real yet.** Fit and assembly have only been checked on the computer. Print the test plate first.
 
 ## What is in here
@@ -16,6 +18,7 @@ Replica of the original case (230 × 152 × 28 mm with feet), without logos. It 
 | `3MF/` | plates ready to print, one folder per printer size |
 | `STL/` | single parts; `STL/split/` has the ones cut for small beds |
 | `STEP/` | for editing in FreeCAD, Fusion 360, SolidWorks etc. |
+| `hdd_version/` | the version with a hard drive bay, with its own files and guide |
 | `images/` | drawing of every plate, and comparisons |
 | `src/` | Python (CadQuery) code that generates everything |
 | `viewer.html` | interactive 3D model: download it and open it in a browser, works offline |
@@ -85,6 +88,7 @@ Parts marked "spare" are copies of the ones most likely to break. The rings (0.5
 - Check the layer preview before printing: nothing should start in mid-air.
 
 ## Other parts you need
+**[Full list with pictures, sizes and models](PARTS.md)**. In short:
 - 6 case screws: the originals (13 mm), if the 2.5 mm hole suits them (try it on the coupon), or M3 × 12.
 - The original board and power supply screws.
 - 2 steel pins, 2 mm in diameter: one 18 mm long and one 24 mm long (hinge).
@@ -129,6 +133,7 @@ python build.py            # generates STL, 3MF, STEP and plate drawings
 python check_split.py      # joints of the split parts
 python check_plates.py     # does everything fit on the beds?
 python viewer.py           # generates the viewer
+python parts.py            # generates the parts list
 ```
 
 On Windows, activate with `.venv\Scripts\activate`. Run one command at a time; the first run is the slowest. Dimensions are in `src/parameters.py` and the shapes are in `src/case.py`. `build.py` deletes and recreates `3MF/` and `STL/split/`.
