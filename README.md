@@ -152,7 +152,7 @@ Covers 7 and 8 have no screw behind them: they are only feet. The orange ones ar
 ## Differences from the original
 - The lid turns on a rod instead of a sprung arm, and has one hook (the second is only the cut-out).
 - The Memory Card doors close by their own weight and swing a little higher.
-- The holes on the left side, next to the power supply, are cosmetic.
+- The holes on the left side, next to the power supply, are closed on purpose, because mains voltage is right behind them. On a real console at least part of that area seems to be an open vent, so watch the temperature.
 - Letters are slightly thicker, for a 0.4 mm nozzle. RESET may still fill in. The eject symbol is solid.
 - The text of the laser label was not copied.
 - The floor of the disc bay has cut-outs for the fan and the lens motor.
@@ -160,15 +160,20 @@ Covers 7 and 8 have no screw behind them: they are only feet. The orange ones ar
 ## Accuracy
 | Part | Source | Expected error |
 |---|---|---|
-| Outside | 4 photos, scaled with Sony's official dimensions | 0.2 to 0.4 mm, up to 1 mm in places |
+| Outside | 4 photos, scaled with Sony's official size (about 230 × 152 × 28 mm). Compared with a stand made from a real console [1]: height equal, widths within 1 mm, base depth 1.3 mm shorter here | up to about 1 mm |
 | Disc bay | 1 small photo | about 1 mm |
-| GH-072 holes and outline | 3 photos, with chip and USB pins as rulers | 0.3 to 0.7 mm |
+| GH-072 holes and outline | 3 photos, with chip and USB pins as rulers. Checked on a picture of another GH-072 board [2], using the 1 mm grid under its main chip: 12 distances agree within 0.7 mm | 0.3 to 0.7 mm |
 | USB ports | measured from inside and outside | the two agree within 0.3 mm |
 | Drive mounts | photo, with the board holes as a ruler | about 0.5 mm |
-| Fan (NMB BM5913) | maker's part code, length checked in a photo | 0.5 mm in size, 1 mm in height |
+| Laser and its rail | maker's drawing (Mitsumi PVR-802W) [3]: disc 7.9 mm above the rail, lens 21.5 mm from the rail | exact for that part, which sellers and users list for the 9000x drive; its height in the case is estimated |
+| Fan (NMB BM5913) | part code (13 mm thick) and photo. No maker's drawing found | 0.5 mm in size, 1 mm in height |
 | Power supply, from above | two photos | up to 0.8 mm |
 | Inner heights (drive, power supply) | estimated from photos | 1 to 2 mm |
-| Lid switch | two photos that disagree | 2 to 4 mm |
+| Lid switch | two photos that disagree, and no published measurement found | 2 to 4 mm |
+
+Only the outside size comes from Sony. We found no service manual or drawing for the SCPH-90000 case or board, so nothing here replaces calipers on a real console. The least certain items are the inner heights and the lid switch.
+
+[1] [PS2 Slim stand](https://github.com/xenomachina/3d-models/tree/HEAD/ps2-slim-stand) by xenomachina. The SCPH number is not stated; the photo shows a 9000x. [2] [Board pictures](https://bitbuilt.net/forums/threads/board-scan-ps2-90006-90010.4340/) by Mister M, see `src/measure_scan.py`. [3] [Mitsumi PVR-802W datasheet](https://archive.org/details/pvr-802-w-datasheet).
 
 ## Folders
 | Folder | Contents |
@@ -210,7 +215,7 @@ python pack.py             # generates the ZIPs of the release
 Printed it, or measured your console? [Open an issue](https://github.com/osirisnasbre/ps2-slim-90000-case/issues) and say what fitted and what did not.
 
 ## Credits
-Exterior photos (also in the comparison image): Evan-Amos, Wikimedia Commons, public domain. Interior photos and disassembly: iFixit. Board photos: [atherismods/PS2-Motherboard-Photos](https://github.com/atherismods/PS2-Motherboard-Photos). Official dimensions: Sony SCPH-90000CB manual.
+Exterior photos (also in the comparison image): Evan-Amos, Wikimedia Commons, public domain. Interior photos and disassembly: iFixit. Board photos: [atherismods/PS2-Motherboard-Photos](https://github.com/atherismods/PS2-Motherboard-Photos). GH-072 board pictures: Mister M, BitBuilt. Measured stand: xenomachina. Laser drawing: Mitsumi. Official dimensions: Sony SCPH-90000CB manual.
 
 ## License
 [MIT](LICENSE): use, modify and distribute it, keeping the copyright notice. No warranty.

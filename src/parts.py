@@ -56,9 +56,9 @@ BUY=[pan(5,1,1,"disc lid switch. Not longer than 6 mm: the lid would not close")
  ("usb_cable",cable(),"Thin USB 2.0 cable, 4 wires","any flexible one with its outer jacket","up to 3 mm thick, about 500 mm",0,1,"adapter to motherboard, soldered"),
  ("heat_shrink",shrink(),"Heat-shrink tubing","any, or insulating tape","2 to 4 mm wide, about 100 mm",0,1,"insulates the solder joints")]
 OWN=[("motherboard",hw(*PCB),"Motherboard with its connectors","GH-072",size("pcb"),1,1,"the console itself"),
- ("power_supply",hw(*PSU),"Internal power supply",org,size("psu_pcb","psu_parts","psu_solder"),1,1,"mains voltage: unplug it, wait at least 10 minutes and still do not touch the board"),
+ ("power_supply",hw(*PSU),"Internal power supply","Delta EADP-34CF A (Sony 1-474-119-11). Other versions exist",size("psu_pcb","psu_parts","psu_solder"),1,1,"mains voltage: unplug it, wait at least 10 minutes and still do not touch the board"),
  ("disc_drive",hw(*DRV),"Disc drive with laser",org,size(*DRV),1,1,"reads the discs"),
- ("fan",hw("fan"),"Fan","NMB BM5913","59 × 59 × 13 mm, plus the outlet",1,1,"cooling"),
+ ("fan",hw("fan"),"Fan","NMB BM5913","≈ 50 × 60 × 13 mm with the outlet",1,1,"cooling"),
  ("power_board",hw("sensor_pcb"),"Power button and remote control board",org,size("sensor_pcb"),1,1,"power button and remote control"),
  ("shield",hw("shield"),"Motherboard metal shield",org,size("shield"),1,1,"interference and heat"),
  ("battery",hw("battery"),"Clock battery","CR2032","20 × 3.2 mm",1,1,"date, time and settings"),

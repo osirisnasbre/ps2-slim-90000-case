@@ -32,9 +32,9 @@ Sizes marked ≈ come from photos, not calipers. The screws without a size are u
 | Picture | Name | Model | Size | Normal | With drive | Used for |
 |---|---|---|---|---|---|---|
 | <img src="images/parts/motherboard.png" width="180" alt="Motherboard with its connectors"> | **Motherboard with its connectors** | GH-072 | ≈ 182 × 125 × 2 mm | 1 | 1 | the console itself |
-| <img src="images/parts/power_supply.png" width="180" alt="Internal power supply"> | **Internal power supply** | from the SCPH-90000 | ≈ 51 × 113 × 20 mm | 1 | 1 | mains voltage: unplug it, wait at least 10 minutes and still do not touch the board |
+| <img src="images/parts/power_supply.png" width="180" alt="Internal power supply"> | **Internal power supply** | Delta EADP-34CF A (Sony 1-474-119-11). Other versions exist | ≈ 51 × 113 × 20 mm | 1 | 1 | mains voltage: unplug it, wait at least 10 minutes and still do not touch the board |
 | <img src="images/parts/disc_drive.png" width="180" alt="Disc drive with laser"> | **Disc drive with laser** | from the SCPH-90000 | ≈ 76 × 98 × 15 mm | 1 | 1 | reads the discs |
-| <img src="images/parts/fan.png" width="180" alt="Fan"> | **Fan** | NMB BM5913 | 59 × 59 × 13 mm, plus the outlet | 1 | 1 | cooling |
+| <img src="images/parts/fan.png" width="180" alt="Fan"> | **Fan** | NMB BM5913 | ≈ 50 × 60 × 13 mm with the outlet | 1 | 1 | cooling |
 | <img src="images/parts/power_board.png" width="180" alt="Power button and remote control board"> | **Power button and remote control board** | from the SCPH-90000 | ≈ 34 × 5 × 20 mm | 1 | 1 | power button and remote control |
 | <img src="images/parts/shield.png" width="180" alt="Motherboard metal shield"> | **Motherboard metal shield** | from the SCPH-90000 | ≈ 111 × 88 × 4 mm | 1 | 1 | interference and heat |
 | <img src="images/parts/battery.png" width="180" alt="Clock battery"> | **Clock battery** | CR2032 | 20 × 3.2 mm | 1 | 1 | date, time and settings |

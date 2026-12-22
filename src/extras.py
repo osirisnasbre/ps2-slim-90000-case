@@ -11,7 +11,7 @@ def ribbon(Q,w,t=.3): return add(Mf.batch_hull([B(q[0]-w/2,q[0]+w/2,q[1]-t/2,q[1
 def spread(m): return m.rotate((0,0,90))
 def screw(x,y,z,l,r,h,core): return C(x,y,z,z+h,r)+C(x,y,z-l,z+.01,core)
 SPRING=(-47.85,-40.45)                 # between the latch leg and the back of its bracket
-FAN=[(P.fan[0]+27.8*np.cos(a),P.fan[1]+27.8*np.sin(a)) for a in np.radians((10,-55,-120))]
+FAN=[(48.4,62.4),(43.6,35.0),(-1.1,37.6)]      # iFixit photo geBowfmjUvcojxf6, camera from measure_inside.fan_psu()
 SLACK=(77.,88.3); TIE=(-4.2,88.3)      # y of the adapter, y of the cable tie
 def build(M):
     """returns the extra parts; the shield and the fan get the holes and tabs their screws need"""
@@ -24,7 +24,8 @@ def build(M):
     M["hw_shield"]=M["hw_shield"]-add(C(x,y,-1,9,.95) for x,y in FAN)
     M["hw_fan"]=M["hw_fan"]+add(C(x,y,z,z+.98,2.7)-C(x,y,0,9,1.1) for x,y in FAN)
     E["hw_thermal_pad"]=B(20,50,-6,24,3.02,3.5)
-    laser=spread(ribbon([(57,-100,7.9),(57,-102,5.2),(57,-116.6,5.2),(57,-117.4,1.2)],14))+B(116,119.6,49,65,.05,1.6)
+    laser=spread(ribbon([(57,-100,2.5),(57,-116.6,2.5),(57,-117.4,1.2)],14))+B(116,119.6,49,65,.05,1.6)
+    M["hw_shield"]=M["hw_shield"]-B(112.8,114.5,49.5,64.5,2.2,3.1)      # way out for the laser cable, not visible in the photos
     front=[ribbon([(x,-4.5,5.1),(x,-15.5,5.1),(x,-18,1.2)],w)+B(x-w/2-1,x+w/2+1,-20,-17,.05,1.6) for x,w in((94,10),(108,8))]
     w=[(136.5,-44.0),(128,-42),(119.5,-31)]; board=add(Mf.batch_hull([C(*q,2.5,6.5,.15,8) for q in(a,b)]) for a,b in zip(w,w[1:]))+B(117.5,121.5,-33,-29,.05,6.7)-C(*P.pcb_pins[0],-9,9,1.6)
     E["hw_flat_cables"]=add([laser,*front,board])
@@ -37,7 +38,7 @@ def build(M):
     k=np.array((xa,2*SLACK[0]-SLACK[1],z)),np.array((x,SLACK[1],z)); q=np.array((k[1]-k[0])); a=k[0]+q*.5
     E["hw_usb_cable_slack"]=tube([a-q,a+q],r,20).trim_by_plane((0,1,0),SLACK[0]+.05).trim_by_plane((0,-1,0),-SLACK[1])
     s1,s4=P.pcb_screws[0],P.pcb_screws[3]; lo,hi=r+.08,1.52+r+.08
-    path=[(x,y,z),(x,y,-3.),(-5.35,y-1,lo),(-5.35,79,lo),(-2.4,75.,2.4),(-.2,s1[1]+2.3,hi),(-.2,s1[1]-2.3,hi),(-.2,s1[1]-6,lo),(-.2,6,lo),(-.2,2.3,hi),(-.2,-2.3,hi),(-.2,-6,lo),(-.2,-14,lo),(5,-24.6,lo),(36,-25,lo),(43.5,-29.5,lo)]
+    path=[(x,y,z),(x,y,-3.),(-5.35,y-1,lo),(-5.35,79,lo),(-2.4,75.,2.4),(-.2,s1[1]+2.3,hi),(-.2,s1[1]-2.3,hi),(-.2,s1[1]-6,lo),(-.2,46,lo),(1.35,42,lo),(1.35,33,lo),(-.2,29,lo),(-.2,6,lo),(-.2,2.3,hi),(-.2,-2.3,hi),(-.2,-6,lo),(-.2,-14,lo),(5,-24.6,lo),(36,-25,lo),(43.5,-29.5,lo)]
     ends=[(44.6+3.4*i,-34.6,.7) for i in range(4)]; w=[[(43.5,-29.5,lo),(43.8+3.4*i,-31.4,.9),e] for i,e in enumerate(ends)]
     E["hw_usb_cable"]=tube(path,r,16)+add(tube(q,.5) for q in w)
     E["heat_shrink"]=add(tube([(e[0]-.15,e[1]+1.9,e[2]+.15),(e[0],e[1]+.5,e[2]+.05)],.62) for e in ends)

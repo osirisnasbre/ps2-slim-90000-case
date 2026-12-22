@@ -1,6 +1,6 @@
 """Assembly interference, lid opening, latch, card doors, disc. Exits with an error if anything fails."""
 import itertools,sys,json,numpy as np,manifold3d as m3
-from model import load; import case as c; from parameters import P
+from model import load; import case as c; from parameters import P; from hardware import LENS_AT
 W,M=load(); F=[]; bb=lambda m:(np.array(m.bounding_box()[:3]),np.array(m.bounding_box()[3:]))
 def near(a,b): p,q=bb(a),bb(b); return bool((p[0]<q[1]).all() and (q[0]<p[1]).all())
 vol=lambda a,b:(a^b).volume() if near(a,b) else 0.
@@ -41,7 +41,7 @@ for i in(1,2):
 ax,rd=1.2,1.1; env=m3.Manifold.cylinder(1.2+2*ax,60+rd,60+rd,200).translate((*P.disc_center,P.disc_seat_z-ax))-m3.Manifold.cylinder(40,22,22).translate((*P.disc_center,0))
 for n in M:
     if n not in("hw_disc","hw_spindle","hw_lens_carriage"): hit("disc spinning",env,M[n],"disc+margin",n)
-    if n in("upper_shell","base"): [hit(f"lens {dy}",M["hw_lens_carriage"].translate((0,dy,0)),M[n],"lens",n) for dy in range(-24,1,4)]
+    if n in("upper_shell","base"): [hit(f"lens {dy}",M["hw_lens_carriage"].translate((0,dy,0)),M[n],"lens",n) for dy in np.linspace(21.5-LENS_AT,58-LENS_AT,10).round(1)]
     if n=="upper_shell": hit("remove disc",m3.Manifold.cylinder(30,60.3,60.3,200).translate((*P.disc_center,14.7)),M[n],"disc",n)
 b=np.array([bb(M[n]) for n in("base","upper_shell","disc_lid")]); print("outer size",(b[:,1].max(0)-b[:,0].min(0)).round(2),"latch",round(lock,1),"stop near",stop)
 print("minimum closed lid/shell gap %.2f"%M["disc_lid"].min_gap(M["upper_shell"],2)); print("FAILURES",len(F)); print("\n".join(F[:70])); sys.exit(bool(F))

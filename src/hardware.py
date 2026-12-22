@@ -2,7 +2,7 @@ import cadquery as cq
 """Envelopes of the original hardware: reserved volumes for clearance checks, NOT metrology-grade models."""
 from parameters import P as PN,BR as P,K
 from util import *
-_prism=prism
+_prism=prism; LENS_AT=48.0      # lens to spindle in the model; it travels from 21.5 (maker's drawing) to 58 (edge of the data on a disc)
 def build():
     H={}; prism=lambda p,a,b: _prism([(x*.988,y) for x,y in p],a,b)      # shield: same width correction as the board
     cx,cy=P.disc_center; b=P.ctrl_block
@@ -18,8 +18,7 @@ def build():
     d=box(76.2,147,-6.8,89,6.0,8.2).cut(box(80,124,24,80,0,20)).cut(box(142,150,80,95,0,20)).cut(cyl(cx,cy,0,20,15))
     H["drive_plate"]=d.cut(cyl(*P.dampers[0],0,20,5)).cut(cyl(*P.dampers[1],0,20,5)).cut(cyl(*P.dampers[2],0,20,5)).cut(cyl(*P.dampers[3],0,20,5))
     H["spindle"]=fuse(cyl(cx,cy,6.5,12.5,12.5),cyl(cx,cy,12.4,P.disc_seat_z,14.4),cyl(cx,cy,14.6,16.8,7.4),cyl(cx,cy,16,P.hub_top_z,1.5))
-    H["lens_carriage"]=box(81,123.5,45,72.5,8.3,12.6).union(cyl(cx,63.5,12.6,13.3,3.5))
-    H["guide_rod"]=ycyl(0,88,125.6,9.9,1.5); H["lead_screw"]=ycyl(2,64.5,139,10.4,1.6)
+    H["lead_screw"]=ycyl(2,64.5,139,10.4,1.6)
     H["sled_motor"]=ycyl(65,80,139,10.4,7.4)
     H["bumper"]=box(81.5,118,71,89.5,8.3,15).cut(cyl(cx,cy,0,30,63.2))
     H["battery"]=cyl(73.7,-23.8,.02,4.8,11.8)
@@ -47,5 +46,10 @@ def build():
     H["battery"]=fuse(box(q[0]-11.6,q[0]+11.6,q[1]-3,q[1]+3,.02,1.5),box(q[0]-11.6,q[0]-10.2,q[1]-3,q[1]+3,.02,4.0),box(q[0]+10.2,q[0]+11.6,q[1]-3,q[1]+3,.02,4.0),cyl(*q,1.4,4.6,10.0))      # CR2032: 20.0 x 3.2 (IEC 60086)
     H["ctrl_block"]=H["ctrl_block"].cut(compound([ycyl(-53,-50.8,x0+d,-.2,1.15) for x0 in(-57.65,-8.55) for d in(4.4,8.1,11.9,16.,20.,24.1,27.9,31.8,35.8)]))      # 9 pins per port, 3 groups of 3
     H["sensor_pcb"]=fuse(box(128.4,136.2,y,y+1.2,-2.4,8),box(136.1,144.4,y,y+1.2,-2.4,16.8),box(144.3,162.4,y,y+1.2,9.8,16.8),box(138.8,145.4,-49.4,y,-3,3.5),box(s[0]-3,s[0]+3,P_.power_sw_y,y,s[1]-2.8,s[1]+2.8))
-    cx,cy=P_.disc_center; H["disc"]=cyl(cx,cy,P_.disc_seat_z+.01,P_.disc_seat_z+P_.disc_t,P_.disc_d/2).cut(cyl(cx,cy,0,30,7.5))
+    # Pickup, from the maker's drawing (Mitsumi PVR-802W): the disc sits 7.9 above the rail axis, the rail is 21.5 from the lens
+    cx,cy=P_.disc_center; rz=P_.disc_seat_z-7.9; rx=cx+21.5; ly=cy+LENS_AT; b_=lambda x0,x1,y0,y1,z0,z1: box(cx+x0,cx+x1,ly+y0,ly+y1,rz+z0,rz+z1)
+    H["lens_carriage"]=fuse(b_(-23.3,14,-9,10,-3.4,3.9),b_(-7.8,14,-9,10,3.8,7.2),b_(13.9,24.3,-16.9,5.2,-2.85,2.85)).cut(cyl(cx,ly-21.5,-9,30,12.5)).cut(ycyl(-99,199,rx,rz,1.55)).union(cyl(cx,ly,rz+7.1,rz+7.35,2.2))
+    H["guide_rod"]=ycyl(0,86,rx,rz,1.5); H["drive_plate"]=H["drive_plate"].cut(box(cx-23.8,cx+24.8,23.5,78.3,0,20)).cut(box(rx-7.8,cx+24.8,cy+4,78.3,0,20)).cut(ycyl(-99,199,rx,rz,1.5))
+    H["shield"]=H["shield"].cut(b_(-23.8,24.8,21.5-LENS_AT-17.4,58-LENS_AT+10.5,-3.6,9))      # the maker's drawing puts the pickup lower than our estimate of the shield top, so the real shield must be lower here
+    H["disc"]=cyl(cx,cy,P_.disc_seat_z+.01,P_.disc_seat_z+P_.disc_t,P_.disc_d/2).cut(cyl(cx,cy,0,30,7.5))
     return H

@@ -123,7 +123,7 @@ def upper():
     d.append(xcyl(54,170,HY,HZ,P.rod_d/2+.1)); d.append(xcyl(74.2,140.4,HY,HZ,1.6)); d.append(xcyl(164.8,170,HY,HZ,1.6))
     d.append(rear_lip(.2,.2)); d.append(box(HK[0]-.7,HK[1]+.7,-54.9,-48.9,14,30)); d.append(box(LS[0]-3.1,LS[0]+3.1,LS[1]-3.1,LS[1]+3.1,14,30))
     d+=[cyl(P.fan[0],P.fan[1],0,17.8,P.fan[2]+.5),box(30,P.fan_outlet[1]+.5,60,90.4,0,17.6)]                  # clearance for the 13 mm fan
-    d+=[box(128.3,143.8,63.1,78.8,0,17.8)]                         # clearance for the lens motor
+    d+=[box(128.3,143.8,63.1,78.8,0,18.5)]                         # clearance for the lens motor: 1 mm above, its height is estimated
     d+=[box(127.7,132.7,-54.9,-50.8,DK-.7,30),box(66.4,73.1,-54.9,-49.3,DK-.3,30),box(133,139.7,-54.9,-49.6,DK-.3,30),box(78.9,123,-40.6,-30.7,WF-.3,WF+1)]   # deck details; label recess
     for x0,x1 in(EJ,PW): d+=[rwin(x0,x1,-60,-57,12.65,17,.5),box(x0,x1,-57.5,-53.8,12.65,17).cut(box(0,200,Y0+2.5,-50,14.65,30))]   # button openings
     d+=[box(x0,x1,-56.1,-55.0,14.6,Z1T) for x0,x1 in(EJ,PW)]                                  # button entry and travel

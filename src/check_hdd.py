@@ -17,7 +17,7 @@ for i,(x,y) in enumerate(h.LIP): grip(f"lip screw {i+1}",x,y,h.H(-3.9),8,"base",
 for i in h.SUP: grip(f"support screw {i+1}",*P.case_screws[i],ZB-h.HEAD,h.LEN,"upper_shell",5)
 x0,x1,y0,y1=h.HOLE; w=vol(mani(box(x0+.2,x1-.2,y0+.2,y1-.2,-14,-1.7)),M); ok("cable hole clear up to the motherboard",w[0]<.05,(w,"%.1f x %.1f mm"%(x1-x0,y1-y0)))
 w=vol(mani(box(-7.,-3.7,77.2,89.8,-5,4)),M); ok("3 mm cable can rise beside the motherboard",w[0]<.05,w)
-w=vol(mani(box(-3.,2.6,-18,74,.1,4)),M); ok("cable path on top of the motherboard edge, 4 mm away from the power supply",w[0]<.05,w)
+w=vol(mani(box(-3.,2.9,-18,74,.1,4)),M); ok("cable path on top of the motherboard edge, 4 mm away from the power supply",w[0]<.05,w)
 ok("room behind the drive for the adapter: 66 x 36 x 9 mm",vol(mani(box(h.DM-33,h.DM+33,h.DRV[1]+.1,h.DRV[1]+36.1,h.DZ[1]-1.9,h.DZ[1]+7.1)),fix+["hdd_drawer"])[0]<.05)
 lo={n:round(M[n].bounding_box()[2],2) for n in("hdd_body","support_1","support_2")}; ok("level on the table",len(set(lo.values()))==1 and min(m.bounding_box()[2] for m in M.values())>=min(lo.values())-.01,lo)
 print("FAILURES",len(F),F); sys.exit(bool(F))
