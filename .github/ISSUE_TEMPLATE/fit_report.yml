@@ -1,0 +1,18 @@
+name: Fit report / Relato de encaixe
+description: You printed it or measured your console / Você imprimiu ou mediu o seu console
+title: "[Fit] "
+body:
+  - type: input
+    id: board
+    attributes: {label: "Board code / Código da placa", placeholder: "GH-072-42"}
+    validations: {required: true}
+  - type: input
+    id: printer
+    attributes: {label: "Printer and material / Impressora e material", placeholder: "Ender-3 V3 SE, PETG"}
+  - type: input
+    id: folder
+    attributes: {label: "Version and folder / Versão e pasta", placeholder: "normal, bed_220x220"}
+  - type: textarea
+    id: result
+    attributes: {label: "What fitted and what did not? / O que encaixou e o que não encaixou?", description: "Measurements and photos help a lot. / Medidas e fotos ajudam muito."}
+    validations: {required: true}

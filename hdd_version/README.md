@@ -1,93 +1,82 @@
-# Hard drive version
+# Version with a hard drive bay
 
-[Português](README.pt-BR.md) · [Back to the main project](../README.md)
+[Português](README.pt-BR.md) · [Main guide](../README.md)
 
-The same case, with a 2.5" drive bay screwed directly under the left side (the Memory Card side). It works with the console upright or lying flat. Lying flat, two removable 18 mm supports level the right side.
+The same case, with a 2.5" drive bay screwed directly under the left side (the Memory Card side). It works upright or lying flat. Lying flat, two small removable feet level the right side.
 
 ![Version with the drive bay](images/hdd_version.png)
 
-**It has not been printed or assembled for real yet.** The fit has only been checked on the computer.
+**It has not been printed, assembled or wired for real yet.** The fit has only been checked on the computer.
 
-## Read this first: the 90000 has no internal hard drive connection
-Sony removed the IDE interface from the 75000 models onwards. On a 90000 the drive works **over USB**, with a USB–SATA adapter and Open PS2 Loader (OPL). The PS2's USB is slow (USB 1.1), so some in-game videos may stutter. How you start OPL depends on your console's version: check that before buying a drive.
+## Before you spend money
+**1. The drive works only over USB, and the PS2's USB is slow.** Sony removed the internal drive interface from the 75000 models onwards. USB gives about 0.9 MB/s, and the disc drive needs about 2.2, so videos may stutter and loading can be slow. **An SSD does not fix this.** Test your games with a USB flash drive in the front port first. If that is not good enough, the network port is faster (SMB in Open PS2 Loader, or UDPBD with Neutrino), and needs no drive bay.
 
-## What to buy or reuse
-**[Full list with pictures](../PARTS.md)**.
+**2. You need a way to start homebrew.** Free MCBoot does not start by itself on many 90000s (boot ROM 2.30, from about date code 8C). FreeDVDBoot, a burned DVD-R with the console set to English, is listed for all slims. From there you can install OpenTuna on a Memory Card; back up the card first, because its installer deletes some folders. Get this working before you build anything.
 
-Nothing on this list comes out of the printer.
+**3. Power.** Sony does not publish the limit of the USB ports: assume 500 mA in total. A 2.5" hard drive needs about 1 A to start, and many SSDs reach 0.7 to 1 A in bursts. Plan for an adapter with its own 5 V input.
 
-### From your PS2
-| Part | Qty |
-|---|---|
-| **GH-072** motherboard, power supply, disc drive, fan, power button/remote board, flat cables and metal shields | 1 each |
-| Original motherboard screws | 7 |
-| Original power supply screw | 1 |
+Sources: [Neutrino](https://github.com/rickgaiser/neutrino), [Open PS2 Loader](https://github.com/ps2homebrew/Open-PS2-Loader), [Free MCBoot FAQ](https://israpps.github.io/FreeMcBoot-Installer/test/6_FAQ.html), [FreeDVDBoot](https://github.com/CTurt/FreeDVDBoot), [OpenTuna](https://github.com/ps2homebrew/opentuna-installer).
 
-Of the 6 original case screws (13 mm), this version uses only 2, in the middle. Keep the other 4 for when you remove the bay or the supports.
+**No soldering?** Use the normal case and plug the drive into a front port. The bay has no opening for a USB plug.
 
-### To buy for the case
-| Part | Qty | Used for |
-|---|---|---|
-| M3 × 8 screw, pan head | 3 | 2 in the latch bracket, 1 in the lid |
-| 2 mm steel pin, 18 mm long | 1 | hinge |
-| 2 mm steel pin, 24 mm long | 1 | hinge |
-| Ballpoint pen spring, cut to 6 mm | 1 | eject button |
-
-### To buy for the drive and the supports
-| Part | Qty | Used for |
-|---|---|---|
-| M3 × 35 screw, pan head (up to 6 mm) | 2 | go through the bay and hold bay and case together |
-| M3 × 16 screw, pan head (up to 6 mm) | 2 | supports |
-| M3 × 8 screw, pan head | 2 | lip of the bay |
-| M3 × 4 screw, **countersunk** | 4 | drive to drawer. **Do not use longer ones**: they can damage the drive |
-| 2.5" SATA drive, up to 9.5 mm thick | 1 | an SSD is the best choice: it draws less and does not vibrate |
-| Small USB–SATA adapter | 1 | must fit in 38 × 70 × 12 mm, behind the drive |
-| Thin USB cable, 4 wires, up to 4 mm, about 40 cm | 1 | adapter to motherboard |
-| Insulating tape or heat-shrink | – | to protect the joints |
-
-Optional: rubber feet **of the same thickness**, one on each support and four on the bay.
-
-### Also not printable the usual way
-- **Remote control window:** needs dark translucent filament. With ordinary filament the remote will not work.
-- **PLA is not suitable:** the power supply gets warm inside the case. Use PETG or ASA.
+## What to buy
+Everything, with pictures and sizes, is in the **[parts list](../PARTS.md)** (column *With drive*). Watch these:
+- **Drive:** up to 9.5 mm thick, with 4 threaded holes **underneath**. Some thin SSDs do not have them: hold those with thin double-sided tape.
+- **Adapter:** up to 66 × 36 × 9 mm, including the bend of the cable. Measure it first.
+- **Cable:** up to 3 mm thick, flexible, with its outer jacket.
+- **Drive screws:** M3 × 4 countersunk, never longer.
 
 ## Printing
-Pick **one** folder in `3MF/`, for your bed size, and open the files in order. Do not rotate the parts. Settings are the ones in the [main guide](../README.md). Every plate is drawn in `images/plates_<size>.png`.
+Follow the [main guide](../README.md), with the folders in `hdd_version/3MF/`. The new files are:
 
-- The bay body needs print supports only under its lip. The drawer and the two feet need none.
-- If you already printed the normal case, only the bottom shell (`base`), the bay and the supports are different. Everything else is the same.
+| File | Supports | Notes |
+|---|---|---|
+| `hdd_body…__SUPPORTS` | everywhere | only the lip needs them |
+| `hdd_drawer` | no | |
+
+Files per folder: 30 (120), 21 (150), 12 (165), 10 (220), 8 (240 × 210 or larger). The bay comes in 2 pieces for beds under 165 mm, and the drawer only for beds under 150 mm.
+
+If you already printed the normal case, you only need the bottom shell (`bottom`), the bay (`hdd_body`), the drawer (`hdd_drawer`) and the two removable feet (`support_1`, `support_2`). The bottom shell also works without the bay.
 
 ## Assembly
-1. Screw the drive to the drawer with the 4 M3 × 4 screws, connector towards the rear.
-2. Before fitting the power supply and the board, pass the cable through the hole in the floor of the base (4.6 × 13 mm, at the back). Inside the console, run the wires through the gap between the power supply and the board, to the front.
-3. Assemble the console as usual. Underneath, use the original screws only in the 2 middle holes.
-4. Connect the cable to the adapter and place the bay against the case. Its two small squares go where the screw covers would be.
-5. Tighten the 2 M3 × 35 screws through the holes of the bay and the 2 M3 × 8 in the lip. The long screw breaks a thin film the first time: that is intended.
-6. Plug the drive into the adapter and close the drawer. Leave enough slack in the cable for it to open.
-7. To use it lying flat, screw on the 2 supports with the M3 × 16 screws.
+1. Screw the drive to the drawer with 4 M3 × 4 screws, connector towards the rear.
+2. Take the console apart as in the main guide. Before fitting the electronics, pass the cable through the hole at the back of the bottom shell.
+3. Inside, bring the cable **up at the back, then forward on top of the left edge of the motherboard**. Fix it there with tape. Keep the outer jacket on along the whole power supply, and make sure that the cable cannot touch the power supply board.
+4. Solder and insulate the wires (see below), then assemble the console as usual. Underneath, use the original screws **only in the 2 middle holes**.
+5. Covers: fit only **3, 6 and 7**. Keep 1, 2 and 8 for when you remove the bay, and 4 and 5 for when you remove the feet.
+6. Plug the cable into the adapter. Leave about 110 mm of loose cable inside the bay, so that the drawer can open, and **fix the cable with a cable tie to one of the bars at the back of the bay**. Without it, opening the drawer pulls on the solder joints.
+7. Place the bay against the case: its two small squares go where covers 1 and 2 would be. Tighten the 2 M3 × 30 screws and the 2 M3 × 8 in the lip.
+8. Plug in the drive and close the drawer.
+9. To use it lying flat, screw on the 2 removable feet with the M3 × 16 screws.
 
-**To use it upright:** stand it on its left side, with the bay at the bottom. If you remove the supports, put 2 original screws and covers 4 and 5 in their place.
+The long screws and the screws of the feet break a thin film the first time. That is intended.
 
-**To open the console:** remove the bay first. It is held by its 4 screws.
+**Upright:** stand it on its left side, with the bay at the bottom. This has not been tested for stability.
+
+**To open the console:** close the drawer and take out the 2 long screws, the 2 lip screws, the feet, and the 2 middle screws. The cable stays soldered to the board: do not pull.
+
+**To remove the bay for good:** put 4 original screws and the covers back, and close the cable hole with tape.
 
 ## Wiring
 - 4 wires: 5 V, D−, D+ and ground, on the pins of **one** of the board's USB ports. Do not use that port from the outside at the same time.
+- If the adapter has its own 5 V supply, connect only D+, D− and ground to the PS2, **not** the 5 V. Never take power from the internal power supply.
 - Check every pin with a multimeter before soldering. This project has no tested wiring diagram.
-- A USB port usually supplies up to 500 mA. A mechanical drive can ask for about 1 A when it starts: in that case use a separate 5 V supply with a common ground, or prefer a low-power SSD.
-- The internal power supply carries mains voltage and holds a charge. Unplug it and wait a few minutes before opening.
+- Read [Safety](../README.md#1-safety) before opening the console.
 
-## Changes from the original bay model
-- The outer size is the same: 105.9 × 145 × 18.2 mm. So are the curved opening and the engraving.
-- The body gained two posts for the long screws, two holes in the lip and air openings at the back.
-- The drawer is now a single part. The three loose pieces had 0.3 mm gaps between them and 0.9 mm walls.
-- The drawer gained holes for the drive, a slot to pull it with a finger, and two click stops.
-- The bay covers the grille in the floor of the case. Air now comes in through the back of the bay. The right-hand grille does not change.
+## Formatting the drive
+exFAT, MBR, default allocation size, up to 2 TB. Copy the games one at a time to an empty drive. Use only copies of games you own, where the law allows it.
+
+## Good to know
+- The bay covers the grille in the floor of the case. Air comes in through the back of the bay: keep it clear. A 7 mm drive leaves more room for air than a 9.5 mm one. Real temperatures have not been measured.
+- The outer size, the curved opening and the PS2 engraving are the ones of the original bay model: 105.9 × 145 × 18.2 mm. The engraving is a Sony trademark; this is a fan project.
 
 ## Generating it from the code
-From `src/`, set `PS2_HDD=1` before each command of the main guide, and also run `check_hdd.py`:
+Run the commands of the main guide with the variable `PS2_HDD` set to `1`, and also `check_hdd.py`. The parts are in `src/hdd.py`.
 
 ```bash
-PS2_HDD=1 python check_hdd.py
+export PS2_HDD=1
 ```
 
-The new parts are in `src/hdd.py`.
+In Windows PowerShell: `$env:PS2_HDD="1"`.
+
+The interactive model of this version is [viewer.html](viewer.html): download it and open it in a browser.

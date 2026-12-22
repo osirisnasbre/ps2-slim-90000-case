@@ -38,11 +38,11 @@ RAW = {
  "sensor_pcb": ((132.0,170.0,-3.0,16.0),"E","POWER/sensor board; X computed, Z estimated"), "sensor_pcb_y": (-46.4,"C","board plane"),
  "power_sw": ((156.5,14.0),"E","x computed; z from the centre of the original button"), "power_sw_y": (-49.4,"C","face of the tactile switch"), "ir_rx": ((145.8,9.0),"P","IR receiver; check for each revision"),
  # --- fan
- "fan": ((22.6,55.9,25.8),"C","body centre and radius"), "fan_outlet": ((-5.3,32.0,11.5,17.6),"E","X computed, Z estimated"), "fan_out_y": (93.2,"C","outlet"),
+ "fan": ((22.6,55.9,25.8),"C","body centre and radius"), "fan_z": ((4.4,17.4),"C","bottom and top of the fan body"), "fan_outlet": ((-5.3,32.0,11.5,17.6),"E","X computed, Z estimated"), "fan_out_y": (93.2,"C","outlet"),
 }
 _f = pathlib.Path(__file__).with_name("measured.json")
 if _f.exists():
-    for k, v in json.loads(_f.read_text()).items():
+    for k, v in json.loads(_f.read_text(encoding="utf-8")).items():
         if k not in RAW: raise KeyError(f"measured.json: unknown parameter '{k}'")
         RAW[k] = (v, "M", RAW[k][2] + " [measured.json]")
 P = types.SimpleNamespace(**{k: v[0] for k, v in RAW.items()})
@@ -53,6 +53,7 @@ def _s(v): return tuple(_s(i) for i in v) if isinstance(v,(tuple,list)) and not 
 BR=types.SimpleNamespace(**vars(P))                                   # raw values, used only to generate the envelopes
 for _k in "pcb_outline pcb_screws pcb_pins gnd_hole disc_center disc_seat_z hub_top_z dampers damper_top_z damper_h damper_d psu_pins psu_screw psu_box psu_top_z fan fan_outlet fan_out_y sensor_pcb_y power_sw_y".split():
     if RAW[_k][1]!="M": setattr(P,_k,_s(getattr(P,_k)))
+    else: K,_q=1/K,K; setattr(BR,_k,_s(getattr(P,_k))); K=_q            # measured: hardware.py scales BR again, so undo it here
 # GH-072-42 board: measure_joint.py (3 photos + standard chip and USB pitch; 1 sigma ~0.3 mm). The origin stays at hole S4.
 _B=dict(pcb_screws=[(-.1,71.56),(118.81,71.17),(65.45,39.88),(0,0),(81.42,-4.64),(118.74,-3.65),(40.97,-19.85)],pcb_pins=[(118.68,-36.1)],gnd_hole=(66.45,69.52),
  pcb_outline=[(-2.9,-19.75),(-3.6,86.3),(66.9,85.6),(69.5,75.8),(78.4,71.0),(91.4,71.0),(91.5,81.2),(122.7,81.1),(122.5,-39.0),(38.4,-38.9),(-59.2,-29.6),(-59.2,-26.0),(-49.3,-26.0),(-45.8,-19.85)])
@@ -62,10 +63,12 @@ for _k,_v in _B.items():
 _B=dict(dampers=[(71.9,-4.45),(134.1,-4.9),(72.7,83.8),(134.1,83.35)],psu_screw=(-12.6,83.05),fan=(21.7,54.7,25.1),fan_outlet=(-3.9,32.8,11.26,17.23),fan_out_y=90.0)
 for _k,_v in _B.items():
     if RAW[_k][1]!="M": setattr(P,_k,_v)
-P.fan_z=(4.4,17.4)       # 13 mm (part code); top just below the original deck, which passes over it
+# fan_z: 13 mm (part code); top just below the original deck, which passes over it
 P.pcb_center_hole=(71.9,-4.2); P.pcb_front_hole=(62.26,-35.86); P.battery=(72.7,-22.8)
-_F=dict(case_screws=[P.psu_pins[0],P.psu_pins[1],P.gnd_hole,(142.7,83.0),(132.3,-25.8),(62.26,-35.86)],seat_z=[5.2,5.2,-2.5,-1.5,-2.6,-2.6],
+_F=dict(case_screws=[P.psu_pins[0],P.psu_pins[1],P.gnd_hole,(142.7,83.0),(132.3,-25.8),(62.26,-35.86)],seat_z=[5.2,5.2,-2.5,-1.5,-2.9,-2.9],
  inlet=(-43.2,-20.6,-2.0,15.3),av=(-.5,21.65,1.6,9.6),optical_out=(26.05,36.0,1.0,10.8),rj45=(40.55,57.7,0.,13.0),   # x0 x1 z0 z1 measured from outside
  usb=[(43.2,56.4,-3.0,2.4),(68.3,81.5,-3.0,2.4)],rear_conn_y=93.0,power_sw=(153.2,13.9),ctrl_block=(-59.8,38.6,-2.9,17.0),ctrl_front_y=-50.4)
 for _k,_v in _F.items():
     if RAW[_k][1]!="M": setattr(P,_k,_v)            # measured.json always wins
+if __name__=="__main__":      # the values really in use, after every correction: start from these when writing measured.json
+    for k,v in vars(P).items(): print(f"{k:16s} {json.dumps(v)}   {RAW[k][2] if k in RAW else ''}")

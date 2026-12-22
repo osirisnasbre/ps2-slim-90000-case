@@ -9,32 +9,33 @@ SATIN,GRAIN,FINE,GLOSS,METAL,BOARD,SMOKE,DISC=range(8)
 SUP,SEM="Print with supports.","No supports."
 # name: (label, what it is for, colour, x y z offset when exploded, print note)
 K1,K2,K3="#1b1c1d","#2b2d2f","#b9bcc0"
-T={"base":("Bottom shell","The bottom of the console. Holds the board, the power supply and the disc drive.",K1,(0,0,0),"Floor on the bed. Supports only under the right wing."),
+T={"base":("Bottom shell","The bottom of the console. Holds the board, the power supply and the disc drive.",K1,(0,0,0),"Floor on the bed. Supports, only from the bed: the right side hangs over."),
  "upper_shell":("Upper shell","Covers the console. The left side is glossy; the disc goes on the right side.",K1,(0,0,125),"Visible face on the bed. "+SUP),
  "disc_lid":("Disc lid","Opens to insert and remove the disc.","#191a1b",(0,0,185),"Visible face on the bed. "+SEM),
  "eject_button":("Eject button","Press it to release the disc lid.","#1a1b1c",(0,-34,125),SEM),"power_reset_button":("Power/reset button","Turns the console on and off, and resets it.","#1a1b1c",(0,-34,125),SEM),
  "mc_door_1":("Memory Card door 1","Swings inwards when you insert the card.",K1,(0,-34,125),SEM),"mc_door_2":("Memory Card door 2","Swings inwards when you insert the card.",K1,(0,-34,125),SEM),
  "ir_window":("Remote control window","Dark plastic that lets the remote control signal through.","#14080a",(0,-34,0),"Dark translucent filament."),
  "lid_latch":("Lid latch","Keeps the lid closed. The button pushes it and the lid is released.",K2,(0,-14,104),SEM),"latch_bracket":("Latch bracket","Keeps the latch and its spring in place.",K2,(0,0,92),SEM),
- "hinge_pins":("Hinge pins","The lid turns on them.",K3,(0,28,155),"Not printed: 2 mm steel."),"screws_case":("Case screws","Join the bottom shell to the upper shell.",K3,(0,0,-28),"Not printed."),
+ "hinge_pins":("Hinge rod","The lid turns on it.",K3,(0,28,155),"Not printed: 2 mm steel rod, 109 mm long."),"screws_case":("Case screws","Join the bottom shell to the upper shell.",K3,(0,0,-28),"Not printed."),
  "screws_bracket":("Latch bracket screws","Fix the latch bracket to the upper shell.",K3,(0,0,80),"Not printed."),"screw_lid_switch":("Lid switch screw","Tells the console that the lid is closed.",K3,(0,0,165),"Not printed.")}
 T.update({"hdd_body":("Drive bay","Holds the drive drawer. Screwed to the bottom of the console.",K1,(0,0,-75),"Outer face on the bed. Supports only under the lip."),
  "hdd_drawer":("Drive drawer","Slides out at the front. The drive is screwed to it.",K2,(0,-150,-75),"Flat. "+SEM),
- "support_1":("Support, front","Keeps the console level when it lies flat. Removable.",K1,(0,0,-45),SEM),"support_2":("Support, rear","Keeps the console level when it lies flat. Removable.",K1,(0,0,-45),SEM),
- "screws_support":("Support screws","Hold the supports and the case together.",K3,(0,0,-80),"Not printed: 2 M3 x 16."),
- "screws_hdd_long":("Long bay screws","Go through the bay and hold bay and case together.",K3,(0,0,-115),"Not printed: 2 M3 x 35."),"screws_hdd_lip":("Bay lip screws","Hold the lip of the bay to the bottom shell.",K3,(0,0,-90),"Not printed: 2 M3 x 8."),
- "screws_hdd_drive":("Drive screws","Join the drive to the drawer.",K3,(0,-150,-95),"Not printed: 4 countersunk M3 x 4.")})
+ "support_1":("Removable foot, front","Keeps the console level when it lies flat. Removable.",K1,(0,0,-45),SEM),"support_2":("Removable foot, rear","Keeps the console level when it lies flat. Removable.",K1,(0,0,-45),SEM),
+ "screws_support":("Foot screws","Hold the feet and the case together.",K3,(0,0,-80),"Not printed: 2 M3 x 16."),
+ "screws_hdd_long":("Long bay screws","Go through the bay and hold bay and case together.",K3,(0,0,-115),"Not printed: 2 M3 x 30."),"screws_hdd_lip":("Bay lip screws","Hold the lip of the bay to the bottom shell.",K3,(0,0,-90),"Not printed: 2 M3 x 8."),
+ "screws_hdd_drive":("Hard drive screws","Join the drive to the drawer.",K3,(0,-150,-95),"Not printed: 4 countersunk M3 x 4.")})
 HW=dict(hdd=("2.5\" drive (HDD or SSD)","Stores the games. Connects over USB.","#8f9498",METAL),pcb=("Motherboard","The main board, with the console's chips.","#0d3a22",BOARD),shield=("Motherboard metal shield","Blocks interference and spreads the heat.","#a9adb0",METAL),
  psu_pcb=("Power supply board","Converts mains power for the console. Holds a charge even when unplugged.","#6b4a1f",BOARD),psu_parts=("Power supply components","The parts mounted on the power supply board.","#3a3d42",BOARD),psu_solder=("Power supply solder joints","The solder side of the power supply board.","#9a9da0",METAL),
  fan=("Fan","Pushes the hot air out.","#17181a",SATIN),drive_plate=("Disc drive chassis","The metal base that holds the drive.","#8f9498",METAL),spindle=("Disc motor","The disc sits on it and spins.","#74787c",METAL),
  lens_carriage=("Lens (laser)","Reads the disc. Moves from the centre to the edge.","#26282b",SATIN),guide_rod=("Lens rail","The lens slides along it.","#c4c7ca",METAL),lead_screw=("Lens drive screw","Turns and pushes the lens.","#c4c7ca",METAL),sled_motor=("Lens motor","Turns the screw that moves the lens.","#85898d",METAL),
- bumper=("Drive stop","Limits how far the lens travels.","#202224",SATIN),dampers=("Vibration dampers","Absorb the vibration of the spinning disc.","#35373b",BOARD),battery=("Clock battery (CR2032)","Keeps the date, time and settings.","#c9ccd0",METAL),
+ bumper=("Disc drive stop","Limits how far the lens travels.","#202224",SATIN),dampers=("Vibration dampers","Absorb the vibration of the spinning disc.","#35373b",BOARD),battery=("Clock battery (CR2032)","Keeps the date, time and settings.","#c9ccd0",METAL),
  ctrl_block=("Controller and Memory Card ports","Where the controllers and memory cards plug in.","#232426",SATIN),usb1=("USB port 1","For USB accessories.","#8e9296",METAL),usb2=("USB port 2","For USB accessories.","#8e9296",METAL),av=("Video output (AV)","Sends picture and sound to the TV.","#1c1d1f",SATIN),
  optical_out=("Digital audio output","Sends sound to a home theater over an optical cable.","#1c1d1f",SATIN),rj45=("Network port","Connects the console to a wired network.","#c3c5c4",METAL),inlet=("Power inlet","Where the power cord goes.","#1d1e20",SATIN),
  sensor_pcb=("Power button and remote control board","Receives the button press and the remote control signal.","#0d3a22",BOARD),disc=("Disc (CD/DVD)","The game disc, to check the fit and the spin.","#c8cbd0",DISC))
 PAINT=dict(paint_eject=("eject_button",8),paint_power=("power_reset_button",9),paint_reset=("power_reset_button",10))   # painted symbols: become part of the button
 def joint(n):
     if n in("eject_button","paint_eject","lid_latch"): return "eject"
+    if "hdd_drawer" in n or n in("hw_hdd","screws_hdd_drive"): return "drawer"
     if "power" in n or "reset" in n: return "power"
     if (k:=re.search(r"mc_door_(\d)",n)): return "mc"+k[1]
     return "lid" if re.match("disc_lid|screw_lid_switch",n) else "disc" if n=="hw_disc" else ""
@@ -45,7 +46,7 @@ def info(n,z0):
     if n in T: return T[n]
     k=re.sub(r"\D","",n)
     if n.startswith("foot_cover"): return (f"Foot {int(k)-6}","The console stands on it.") [:2]+("#151617",(0,0,-52),SEM) if int(k)>6 else (f"Screw cover {k}","Hides the screw and works as a foot.","#151617",(0,0,-52),SEM)
-    if n.startswith("ring"): return f"Drive height ring {k}","Sets the disc height.",K2,(0,0,20),"Change its height if the disc rubs."
+    if n.startswith("ring"): return f"Disc height ring {k}","Sets the disc height.",K2,(0,0,20),"Change its height if the disc rubs."
     return nice,"",K1,T[like][3] if like else (0,0,125 if z0>=ZS else 0),""
 def material(n,v,N):   # material per triangle; v = vertices (t,3,3), N = normals
     c=v.mean(1); m=np.full(len(v),SATIN); d=np.min([c[:,0]-X0,X1-c[:,0],c[:,1]-Y0,Y1-c[:,1]],0); side=np.abs(N[:,2])<.3; j=joint(n)
@@ -84,7 +85,7 @@ def main():
     hy,hz=g("HY",92.7),g("HZ",18.6); dy,dz=g("DAX",(-53.6,19.9)); cx,cy=P.disc_center
     J=dict(lid=[hy-O[1],hz-O[2]],mc=[dy-O[1],dz-O[2]],disc=[cx-O[0],cy-O[1]],eject=1.6,power=1.2)
     D=b"".join(x.tobytes() for x in vb)+b"".join(x.tobytes() for x in ib)+b"".join(x.tobytes() for x in lb)
-    h=pathlib.Path(__file__).with_name("viewer_template.html").read_text()
+    h=pathlib.Path(__file__).with_name("viewer_template.html").read_text(encoding="utf-8")
     for k,x in dict(PARTS=parts,JOINTS=J,COUNTS=[nv,ni,nl]).items(): h=h.replace(f"__{k}__",json.dumps(x,ensure_ascii=False))
-    o=pathlib.Path(sys.argv[1] if len(sys.argv)>1 else ROOT/"viewer.html"); o.write_text(h.replace("__DATA__",base64.b64encode(D).decode())); print(len(parts),"parts",ni//3,"triangles",nv,"vertices",nl//2,"edges",o.stat().st_size//1024,"KB")
+    o=pathlib.Path(sys.argv[1] if len(sys.argv)>1 else ROOT/"viewer.html"); o.write_text(h.replace("__DATA__",base64.b64encode(D).decode()).replace("</title>"," with drive bay</title>" if HDD else "</title>",1),encoding="utf-8"); print(len(parts),"parts",ni//3,"triangles",nv,"vertices",nl//2,"edges",o.stat().st_size//1024,"KB")
 if __name__=="__main__": main()

@@ -14,7 +14,7 @@ for n in M:
         if k!=1 or not ok: F.append(f"{n}: {k} solids {[round(s.Volume(),1) for s in W[n].solids().vals()]} valid={ok}")
 for a,b in itertools.combinations(M,2):
     if a=="base" and b[:10]=="foot_cover" and vol(M[a],M[b])<.15: continue        # press-fit ribs of the feet, on purpose
-    if {a,b} in({"hdd_body","screws_hdd_long"},{"support_1","screws_support"},{"support_2","screws_support"}) and vol(M[a],M[b])<2.1: continue   # .2 mm printed skin that the screw breaks, on purpose
+    if {a,b} in({"hdd_body","screws_hdd_long"},{"support_1","screws_support"},{"support_2","screws_support"}) and vol(M[a],M[b])<3.1: continue   # .3 mm printed skin that the screw breaks, on purpose
     if a[:3]==b[:3]=="hw_" or (b,a) in SELF or (a,b) in SELF or "hw_disc" in(a,b) and "hw_spindle" in(a,b): continue
     hit("assembled",M[a],M[b],a,b)
 rot=lambda m,t,y,z:m.translate((0,-y,-z)).rotate((-t,0,0)).translate((0,y,z))

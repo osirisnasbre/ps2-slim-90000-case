@@ -56,7 +56,7 @@ def base():
     x,y=P.psu_screw; a.append(cyl(x,y,ZF-.5,zp,3.6)); c.append(cyl(x,y,zp-8,zp+1,P.screw_pilot_d/2))
     top=[zp,zp,-P.pcb_t,3.,3.,-P.pcb_t]
     for (x,y),z,s in zip(P.case_screws,top,P.seat_z):
-        a.append(cyl(x,y,ZF-.5,z,4.4 if z>10 else 3.9).cut(cyl(*P.dampers[3],sh-.1,20,4.75))); c+=[cyl(x,y,ZB-1,30,1.65),cyl(x,y,ZB-1,s,3.1 if z>10 else 2.95)]
+        a.append(cyl(x,y,ZF-.5,z,4.4 if z>10 else 4.1).cut(cyl(*P.dampers[3],sh-.1,20,4.75))); c+=[cyl(x,y,ZB-1,30,1.65),cyl(x,y,ZB-1,s,3.15),box(x-3.15,x+3.15,y-1.65,y+1.65,s-.1,s+.2).intersect(cyl(x,y,s-1,s+1,3.15)),box(x-1.65,x+1.65,y-1.65,y+1.65,s-.1,s+.4)]   # head recess; two .2 mm steps so that the seat is bridged, not printed in mid-air
     for x,y in P.case_screws[:2]: a.append(box(-60.2,x,y-1,y+1,ZF-.5,3))                     # ties the PSU post to the wall
     y=P.sensor_pcb_y                                                                       # cradle for the power/IR board
     for x in(132.0,): a+=[box(x,x+4,y-1.9,y-.15,ZF-.5,2),box(x,x+4,y+1.35,y+3.1,ZF-.5,2)]
@@ -104,7 +104,7 @@ def upper():
     w,h=well(); u=u.union(w.intersect(box(35,164.5,-56,90.0,0,30)))
     a=[]
     for i,(x,y) in enumerate(P.case_screws):
-        z0=[P.psu_top_z+.05]*2+[.2]+[3.1]*2+[.2]; a.append(cyl(x,y,z0[i],(ZL if i<2 else ZG-.1 if i>3 else 18),3.8 if i not in(2,5) else 3.3))
+        z0=[P.psu_top_z+.05]*2+[1.]+[3.1]*2+[.2]; a.append(cyl(x,y,z0[i],(ZL if i<2 else ZG-.1 if i>3 else 18),3.8 if i not in(2,5) else 3.3))
         if i<2: a.append(cyl(x,y,P.psu_top_z-P.psu_pcb_t+.1,P.psu_top_z+1,2.1))               # spigot that centres the PSU board
     for i,(x,y) in enumerate(P.dampers): a.append(cyl(x,y,P.damper_top_z+.3,(WF-.5 if i<2 else 18),4.4).cut(cyl(x,y,0,P.damper_top_z+1,P.damper_pin_d/2+.5)))
     for x,y in BSC: a.append(cyl(x,y,11.6,18.2,2.9))
@@ -114,13 +114,13 @@ def upper():
     u=fuse(u,*a).cut(h.intersect(box(0,163.8,-55.5,89.4,0,40))).cut(slot(0,30))
     d=[]
     for i,(x,y) in enumerate(P.case_screws): d.append(cyl(x,y,0,(18.4,18.4,11.0,14.0,10.5,10.5)[i],P.case_pilot_d/2))
-    for x,y in BSC: d.append(cyl(x,y,0,17.4,P.case_pilot_d/2))
+    for x,y in BSC: d.append(cyl(x,y,0,18.2,P.case_pilot_d/2))
     for x0,x1 in DOORS:                                                                    # opening; pin hole with a snap entry from behind; tongue recess
         d+=[rwin(x0,x1,-57,-52.8,10.4,ZL-.02,.6),box(x0,x1,-56.15,-43.6,10.4 if 0 else ZL-.3,20.7),box(x0-1.95,min(x1+1.95,XS),-52.95,-50,16,20.7),box(x0,min(x1+1.4,XS),-53,-43.6,10.4,ZL),box(x0+3.7,x1-3.7,-54.95,-53,9.2,10.5)]
         for a0,a1 in((x0-1.95,x0+.1),(x1-.1,x1+1.4)): d+=[xcyl(a0,a1,*DAX,.95),box(a0,a1,DAX[0],-52,DAX[1]-.7,DAX[1]+.7)]
     d+=[box(XS,34.75,-55.55,-50,19.15,30),box(XS,34.75,-53.25,-50,14,30),box(55,147.5,90.3,91,0,8.8)]                                                      # door 2 pin: passes through the gap between panel and lid
     for x0,x1 in LK: d.append(xcyl(x0-.15,x1+.15,HY,HZ,HR+.45)); d.append(box(x0-.15,x1+.15,HY-HR-.45,97,HZ,30))
-    d.append(xcyl(54,170,HY,HZ,P.rod_d/2+.05)); d.append(xcyl(74.2,140.4,HY,HZ,1.6)); d.append(xcyl(164.8,170,HY,HZ,1.6))
+    d.append(xcyl(54,170,HY,HZ,P.rod_d/2+.1)); d.append(xcyl(74.2,140.4,HY,HZ,1.6)); d.append(xcyl(164.8,170,HY,HZ,1.6))
     d.append(rear_lip(.2,.2)); d.append(box(HK[0]-.7,HK[1]+.7,-54.9,-48.9,14,30)); d.append(box(LS[0]-3.1,LS[0]+3.1,LS[1]-3.1,LS[1]+3.1,14,30))
     d+=[cyl(P.fan[0],P.fan[1],0,17.8,P.fan[2]+.5),box(30,P.fan_outlet[1]+.5,60,90.4,0,17.6)]                  # clearance for the 13 mm fan
     d+=[box(128.3,143.8,63.1,78.8,0,17.8)]                         # clearance for the lens motor
@@ -153,7 +153,7 @@ def slider(): # prints upside down: flat face on the bed, spring leg up
     return fuse(box(41.2,60.2,-55.0,-47.9,11.65,14.2),b,box(46.2,50.8,-49.4,-47.9,4.9,11.8),ycyl(-48.0,-46.5,48.5,6.6,1.1))
 def bracket(): # holds the slider and the spring; also upside down
     b=box(35.0,73.0,-53.1,-46.3,9.6,11.4).cut(box(45.7,51.3,-49.9,-45,0,20)).cut(box(HK[0]-.7,HK[1]+.7,-60,-48.9,0,20))
-    b=fuse(b,box(43.4,45.6,-50.5,-38.9,4.9,9.7),box(51.4,53.6,-50.5,-38.9,4.9,9.7),box(43.4,53.6,-40.4,-38.9,4.9,9.7),ycyl(-41.8,-40.3,48.5,6.6,1.1))
+    b=fuse(b,box(43.4,45.6,-50.5,-38.9,4.9,9.7),box(51.4,53.6,-50.5,-38.9,4.9,9.7),box(43.4,53.6,-40.4,-38.9,4.9,9.7),box(43.4,45.6,-46.4,-38.9,9.6,11.4),box(51.4,53.6,-46.4,-43.3,9.6,11.4),ycyl(-41.8,-40.3,48.5,6.6,1.1))
     for x,y in BSC: b=b.cut(cyl(x,y,0,20,1.65))
     return b
 def door(i):
@@ -165,7 +165,8 @@ def ir_window():
     return w.cut(label("R",139.95,142.0,-3.2,-1.0,-52.8,.3))
 def cover(i): # square 1.1 mm foot/cover: sits in the recess, with a spigot where the hole allows it
     x,y=(P.case_screws+FEET)[i]; c=box(x-4.25,x+4.25,y-4.25,y+4.25,ZB-1.1,ZB+.55).edges("|Z").fillet(.8).faces("<Z").edges().chamfer(.3)
-    t=min(P.seat_z[i]-2.15,ZB+2.6) if i<6 else ZB+1.9
+    t=min(P.seat_z[i]-2.55,ZB+2.6) if i<6 else ZB+1.9
+    if t<ZB+.6: c=c.cut(cyl(x,y,t,ZB+2,3.2))                # room for a 2.4 mm screw head
     c=c.union(fuse(*[cyl(x+a*4.12,y+b*4.12,ZB+.05,ZB+.5,.35) for a,b in((1,0),(-1,0),(0,1),(0,-1))]))
     return c.union(cyl(x,y,ZB+.5,t,2.85 if i<6 else 2.0)) if t>ZB+.9 else c
 def shim(i,h=None):
@@ -179,7 +180,7 @@ def parts():
     for i in range(4): D[f"ring_{i+1}"]=shim(i)
     return D
 def fasteners():
-    s=[cyl(x,y,z-2,z,2.75).union(cyl(x,y,z-.01,z+P.screw_l,1.25)) for (x,y),z in zip(P.case_screws,P.seat_z)]     # thread core
+    s=[cyl(x,y,z-2.4,z,3.0).union(cyl(x,y,z-.01,z+P.screw_l,1.25)) for (x,y),z in zip(P.case_screws,P.seat_z)]     # thread core
     tin=lambda w:w.intersect(box(0,200,Y0,-50,0,30))
-    return dict(paint_eject=tin(sym_eject()),paint_power=tin(sym_power()),paint_reset=tin(sym_reset()),screws_case=compound(s),hinge_pins=compound([xcyl(55.8,73.8,HY,HZ,P.rod_d/2),xcyl(140.8,164.6,HY,HZ,P.rod_d/2)]),screws_bracket=compound([cyl(x,y,7.2,9.6,2.75).union(cyl(x,y,9.59,16.6,1.25)) for x,y in BSC]),
+    return dict(paint_eject=tin(sym_eject()),paint_power=tin(sym_power()),paint_reset=tin(sym_reset()),screws_case=compound(s),hinge_pins=xcyl(55.8,164.8,HY,HZ,P.rod_d/2),screws_bracket=compound([cyl(x,y,7.2,9.6,2.8).union(cyl(x,y,9.59,17.6,1.25)) for x,y in BSC]),
                 screw_lid_switch=cyl(*LS,13.4,15.8,2.75).union(cyl(*LS,15.7,20.8,1.25)))

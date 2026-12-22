@@ -16,4 +16,4 @@ for n in V:
         g={}; [g.setdefault((t>34)+(t>XM) if e=="y" else t>YM,[]).append(w) for t,w in zip(ds,v)]
         if min(v)<.6 or min(map(max,g.values()))<.9: bad+=1; print("   WEAK DOVETAIL")
 pts=P.pcb_screws+P.pcb_pins+P.dampers+P.case_screws+[P.psu_screw]
-print("smallest distance from a post to a seam: x=100 %.1f | y=20 %.1f | x=36 %.1f"%(min(abs(a-XM) for a,_ in pts),min(abs(b-YM) for _,b in pts),min(abs(a-36.2) for a,_ in pts))); print("FAILURES",bad)
+print("smallest distance from a post to a seam: x=100 %.1f | y=20 %.1f | x=36 %.1f"%(min(abs(a-XM) for a,_ in pts),min(abs(b-YM) for _,b in pts),min(abs(a-36.2) for a,_ in pts))); print("FAILURES",bad); raise SystemExit(bool(bad))

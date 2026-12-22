@@ -1,125 +1,189 @@
 # PS2 Slim SCPH-90000 case for 3D printing
 
-Replica of the original case (230 × 152 × 28 mm with feet), without logos. It takes the original board, power supply, disc drive and fan.
+Replica of the original case (230 × 152 × 28 mm with feet), without Sony logos. It takes the original motherboard, power supply, disc drive and fan.
 
 [Versão em português](README.pt-BR.md)
 
 ![Original console on the left, model on the right](images/original_vs_model.png)
 
-**[Download everything as a ZIP](https://github.com/osirisnasbre/ps2-slim-90000-case/releases/latest)**
+**It has not been printed or assembled for real yet.** Fit and assembly have only been checked on the computer. Print the test first.
 
-There is also a **[version with a hard drive bay](hdd_version/README.md)**.
+**[Download](https://github.com/osirisnasbre/ps2-slim-90000-case/releases/latest)**: one small ZIP for each bed size.
 
-**It has not been printed or assembled for real yet.** Fit and assembly have only been checked on the computer. Print the test plate first.
+## 1. Safety
+- The power supply inside the console carries mains voltage and can hold a dangerous charge after it is unplugged. **Unplug it, wait at least 10 minutes, and even then do not touch the power supply board or its solder side.**
+- Never power the console with the case open, or on the test plate.
+- Two case screws pass through the power supply board. Use only the listed length and head size, without washers, and fit the covers over them.
+- Ordinary PETG, ASA and ABS can burn, and this case has no electrical safety certification. V-0 (flame retardant) filament is safer. Do not leave the console on unattended, and keep every vent clear.
 
-## What is in here
-| Folder | Contents |
+If you are not used to opening equipment that plugs into the mains, ask someone who is.
+
+## 2. Is your console the right one?
+1. The label underneath must say **SCPH-9000x**.
+2. The board must be a **GH-072**. The code is printed in orange on its left edge, so you have to open the console to read it (see Safety).
+
+The 90000 was also sold with the **GH-070** board, which does not fit. The GH-071 has not been checked.
+
+## 3. Which version?
+| Version | For whom |
 |---|---|
-| `3MF/` | plates ready to print, one folder per printer size |
-| `STL/` | single parts; `STL/split/` has the ones cut for small beds |
-| `STEP/` | for editing in FreeCAD, Fusion 360, SolidWorks etc. |
-| `hdd_version/` | the version with a hard drive bay, with its own files and guide |
-| `images/` | drawing of every plate, and comparisons |
-| `src/` | Python (CadQuery) code that generates everything |
-| `viewer.html` | interactive 3D model: download it and open it in a browser, works offline |
+| **Normal** (this page) | Choose this one if you are unsure |
+| [**With a hard drive bay**](hdd_version/README.md) | You can solder, and you accept that the wiring has not been tested |
 
-## Check your board first
-This case is for the **GH-072** board (the code is printed in orange on the left edge). The 90000 series also shipped with the **GH-070**, which has a different outline and different screw holes, so this base does not fit it. The GH-071 has not been checked.
+## 4. What you need
+- About 300 g of PETG or ASA for the case and the test (estimate), and a few grams of dark translucent filament. **Not PLA**: it softens with the heat of the power supply.
+- Screws, one steel rod and one pen spring: **[full list with pictures and sizes](PARTS.md)**.
+
+## 5. Choose your files
+What counts is the printable area. Use **one** folder only.
+
+| Your bed (mm) | Folder in `3MF/` | Files | The case comes out |
+|---|---|---|---|
+| 120 to 149 | `bed_120x120` | 26 | bottom and upper in 6 pieces each, lid in 4 |
+| 150 to 164 | `bed_150x150` | 18 | bottom and upper in 4 pieces each, lid in 2 |
+| 165 to 219 | `bed_165x165` | 10 | bottom and upper in 2 pieces each |
+| 220 to 239 | `bed_220x220` | 8 | bottom and upper in 2 pieces each |
+| 240 × 210 or larger | `bed_240x210_or_larger` | 6 | in one piece |
+| Round, 200 / 220 to 289 / 290 or more | `150x150` / `165x165` / `240x210_or_larger` | | |
+
+| Printer | Folder |
+|---|---|
+| Voron 0 | 120x120 |
+| Sovol Zero | 150x150 |
+| Bambu A1 mini, Prusa MINI, Kingroon KP3S, Ender-2 Pro, QIDI X-Smart 3 | 165x165 |
+| Ender-3 V2 / V3 SE / V3 KE, K1, Kobra 2, Sovol SV06, Adventurer 5M / AD5X, Neptune 4 | 220x220 |
+| Bambu A1 / P1 / P2S / X1 / H2, Prusa MK4 / CORE One / XL, K1 Max, K2, Kobra 3 / S1, Centauri Carbon, Artillery X4 Pro, QIDI Q1 Pro / Q2, Sovol SV08, Neptune 4 Max | 240x210_or_larger |
+
+<sub>Printable areas taken from the printer profiles of OrcaSlicer. Only the plate sizes were compared: nothing was printed on these machines.</sub>
+
+Fewer pieces means a stronger and cleaner case.
+
+## 6. Slicer settings
+Open one file at a time. The files hold **shapes and positions, not settings**. If the slicer says it will load only the geometry, accept. Do not rotate or auto-arrange. If the plate is not centred, select everything and centre it as a group.
+
+| Setting | Value |
+|---|---|
+| Nozzle / layer | 0.4 mm / 0.2 mm |
+| Walls / top and bottom | 4 / 5 layers |
+| Infill | 25%, gyroid |
+| Thin walls | on (or Arachne wall generator) |
+| Elephant foot compensation | 0.15 mm |
+| Brim | 5 mm, except where the next table says otherwise |
+| Skirt | off: the brim replaces it, and some plates have no room for it |
+| Supports, when used | normal (not tree), from 45°, Z gap 0.2 mm, 3 interface layers |
+| ASA | closed printer, to avoid warping |
+
+**The file name says what is special about it:**
+
+| File | Supports | Notes |
+|---|---|---|
+| `test`, `test_coupon` | no | the large test plate needs no brim |
+| `bottom…` | no | |
+| `bottom…__SUPPORTS` | **only from the bed** | "On build plate only": the side holes must stay clean |
+| `upper…__SUPPORTS` | everywhere | slow first layer |
+| `upper…__SUPPORTS_RAFT` | everywhere | **turn on the raft, no brim**: this piece barely touches the bed |
+| `lid` | no | |
+| `small_parts` | no | slow (20 to 30 mm/s). Keep the brim off the thin pins of the Memory Card doors if you can |
+| `ir_window` | no | dark translucent filament |
+
+`images/plates_<size>.png` shows where every part sits. Before printing, look at the layer preview: nothing should start in mid-air.
+
+## 7. Print the test first
+Print only the files with `test` in the name.
+
+**Coupon** (small block with numbered holes)
+- Try an original motherboard screw in **1.8** and a case screw in **2.5**. These are the sizes used in the case.
+- Good: it turns in by hand with a screwdriver, holds, and nothing cracks.
+- Too tight: when you assemble, open the holes of the case with a drill bit, turned by hand, of the size that worked.
+- Too loose: your printer is leaving the holes large. Check the flow and print the coupon again.
+
+**Joint test** (two small plates, only for beds under 240 mm): they should slide together from above with light pressure. If they do not, increase the elephant foot compensation.
+
+**Fit template** (if it comes in pieces, fit them together without glue)
+- Good: the motherboard lies flat, its 7 screw holes are centred on the posts, the power supply sits on its posts and the drive on its four.
+- Slightly tight: clean the hole or the pin with a drill bit or sandpaper.
+- Off by more than about 0.5 mm: **stop**. Check that the board is a GH-072 and that a 100 mm part comes out of your printer with 100 mm. If both are right, [open an issue](https://github.com/osirisnasbre/ps2-slim-90000-case/issues) with a photo.
+
+The template does not test the ports, the buttons or the lid.
+
+## 8. Print the rest
+- **Upper shell:** prints upside down. A smooth plate makes the left panel glossy, a textured one makes it matte. The floor of the disc bay rests on supports and comes out rough: sand it (220, then 400).
+- **Small parts:** "spare" are copies of the ones most likely to break. The rings (0.6, 1.0 and 1.4 mm) set the disc height.
+- **If the case comes in pieces:** dry-fit first, upside down on a flat surface. Glue with epoxy, front to back first and then the sides, and let it dry under a light weight. The seam shows as a thin line; sand and paint to hide it.
+
+## 9. Assembly
+Take a photo of every cable before you unplug it, and keep the screws sorted by place.
+
+![Where the electronics go](images/electronics.png)
+
+**Take the original apart**
+1. Remove the disc and the memory cards. Take out the 6 case screws (some are under the square feet and under the seal) and release the clips.
+2. Take out the power supply screw, then the power supply, holding it by the edges, and its plug.
+3. Unplug the power button board and the fan. The fan has 3 small screws.
+4. Unplug the two front cables of the drive, lift it, and unplug the laser cable. Do not touch the lens.
+5. Take out the 7 motherboard screws and lift the board by its rear edge. **Keep the metal shield on it.** If you separate them, you need a new thermal pad.
+
+**Build the new one**
+1. Put a 1.0 mm ring on each of the four drive posts of the bottom shell.
+2. Motherboard with its shield, front connectors first. 7 screws, without force: if a screw sticks out more than 2.5 mm below the board, do not use it.
+3. Drive: hold it tilted, plug in the laser cable, seat the four rubber mounts, plug in the two front cables.
+4. Fan: 3 screws, then the cable.
+5. Remote control window, then the power button board and its cable.
+6. Power supply: plug first, then seat it, then its screw.
+7. Upper shell, upside down on a cloth:
+   - Memory Card doors: push the pins into their slots from the inside. If they do not go in, open the slot a little with a file;
+   - buttons, from the inside;
+   - latch, with the spring already in its bracket and slightly compressed, and 2 M3 × 8 screws. Press the eject button: it must come back by itself.
+8. Hold the power button with a piece of tape on the outside. Turn the shell over and close the case without pinching any cable.
+9. Case screws: start all 6 loosely, then tighten them.
+10. Lid: clean the hinge holes with a 2 mm drill bit. Line up the lid, push the rod in from the right, and put a drop of glue on the right end only.
+11. Square covers, by number:
+
+![Position of the square covers, seen from below](images/covers.png)
+
+Covers 7 and 8 have no screw behind them: they are only feet. The orange ones are those used with the drive bay and its feet; without the bay, use all 8.
+
+![Case with the lid open](images/lid_open.png)
+
+## 10. First use
+1. **Lid switch.** The M3 × 5 screw under the front right corner of the lid presses the switch that tells the console the lid is closed. Turn it until the switch clicks just before the lid closes. **The position of this switch is the least certain measurement of the project**: if the screw misses it, the console will act as if the lid were open. Please open an issue with a photo.
+2. **Disc height.** With the console unplugged, put in a disc and spin it by hand. It must not touch the bay or the closed lid. If it touches below, use thicker rings; above, thinner ones. All four must be equal.
+3. Turn it on. During the first hour, watch for heat, smell or softening.
+4. To open the lid, hold the eject button and lift it. There is no spring pushing it up.
+
+## Differences from the original
+- The lid turns on a rod instead of a sprung arm, and has one hook (the second is only the cut-out).
+- The Memory Card doors close by their own weight and swing a little higher.
+- The holes on the left side, next to the power supply, are cosmetic.
+- Letters are slightly thicker, for a 0.4 mm nozzle. RESET may still fill in. The eject symbol is solid.
+- The text of the laser label was not copied.
+- The floor of the disc bay has cut-outs for the fan and the lens motor.
 
 ## Accuracy
 | Part | Source | Expected error |
 |---|---|---|
-| Outside | 4 photos, scaled with Sony's official dimensions | 0.2 to 0.4 mm in general, up to 1 mm in places |
+| Outside | 4 photos, scaled with Sony's official dimensions | 0.2 to 0.4 mm, up to 1 mm in places |
 | Disc bay | 1 small photo | about 1 mm |
-| GH-072 holes and outline | 3 photos, with chip and USB pins as rulers (standard pitch) | 0.3 to 0.7 mm |
-| USB ports | measured from inside and outside, in different photos | the two agree within 0.3 mm |
+| GH-072 holes and outline | 3 photos, with chip and USB pins as rulers | 0.3 to 0.7 mm |
+| USB ports | measured from inside and outside | the two agree within 0.3 mm |
 | Drive mounts | photo, with the board holes as a ruler | about 0.5 mm |
-| Fan (NMB BM5913) | maker's part code: 59 × 13 mm; length checked in a photo | about 0.5 mm in size; 1 mm in mounting height |
+| Fan (NMB BM5913) | maker's part code, length checked in a photo | 0.5 mm in size, 1 mm in height |
 | Power supply, from above | two photos | up to 0.8 mm |
 | Inner heights (drive, power supply) | estimated from photos | 1 to 2 mm |
+| Lid switch | two photos that disagree | 2 to 4 mm |
 
-Only calipers on a real console can remove this error (see [Correcting measurements](#correcting-measurements)).
-
-## Printing: one file per plate
-Open the files in order. Every part is already in place and facing the right way: **do not rotate them or use auto-arrange**.
-Find your bed size and use **only one folder** from `3MF/`:
-
-| Your bed (width × depth, mm) | Folder | Files | How the case is printed |
-|---|---|---|---|
-| 120 × 120 to 149 | bed_120x120 | 26 | bottom and upper in 6 pieces each, lid in 4 |
-| 150 × 150 to 179 | bed_150x150 | 17 | bottom and upper in 4 pieces each, lid in 2 |
-| 180 × 180 to 219 (also 200 × 200) | bed_180x180 | 10 | bottom and upper in 2 pieces each |
-| 220 × 220 to 249 (also 235 × 235) | bed_220x220 | 8 | bottom and upper in 2 pieces each |
-| 250 × 210 to 255 | bed_250x210 | 6 | in one piece |
-| 256 × 256 to 299 | bed_256x256 | 6 | in one piece |
-| 300 × 300 to 349 | bed_300x300 | 6 | in one piece |
-| 350 × 350 to 399 | bed_350x350 | 6 | in one piece |
-| 400 × 400 or more | bed_400x400 | 6 | in one piece |
-
-- If yours is not listed, use the largest folder that fits in **both** directions. What counts is the printable area, not the size of the plate. Height needed: 30 mm.
-- `images/plates_<size>.png` shows every plate, with part names and whether it needs supports. Follow what is written there.
-- "With supports and a raft": that piece barely touches the bed. Turn the raft on for it, or it will come loose.
-- Small parts and IR window: 5 mm brim. Print the window in dark translucent filament.
-- Fewer pieces means a stronger and cleaner case. If you can print it in one piece, do that.
-
-**Gluing the pieces:** dry-fit first, with the part upside down on a flat surface. Glue with epoxy (PETG), or epoxy or ASA cement (ASA), and let it dry under a light weight. Join front to back first, then the sides. The floor of the disc bay is thin (0.7 to 1.1 mm): there the dovetail only aligns, and the glue does the holding. The seam shows on the outside as a thin line; sand and paint to hide it.
-
-Print only the test first (files with `test` in the name). If it comes in pieces, join them before using it. Place the board, power supply and drive on it, and continue only if the holes line up.
-Parts marked "spare" are copies of the ones most likely to break. The rings (0.5, 1.0 and 1.5 mm) set the disc height: start with the 1.0 ones.
-
-## Slicer settings
-| Setting | Value |
+## Folders
+| Folder | Contents |
 |---|---|
-| Material | ASA or PETG. **Not PLA**: the power supply is inside and gets warm |
-| Nozzle / layer | 0.4 mm / 0.2 mm |
-| Walls | 4 |
-| Top and bottom | 5 layers |
-| Infill | 25%, gyroid |
-| Detect thin walls, or the Arachne wall generator | on |
-| Elephant foot compensation | 0.15 mm |
-| Supports | normal (not tree), everywhere, from 45° |
-| Support Z gap | 0.2 mm, with 3 interface layers |
-| Brim on large parts | 5 mm |
-| ASA | enclosed printer, to avoid warping |
-
-- The upper shell prints upside down. Its left panel lies on the bed: a smooth plate makes it glossy, a textured one makes it matte.
-- The floor of the disc bay rests on supports and comes out rough. Sand it (220, then 400). It only shows with the lid open.
-- The lid prints with its outer face on the bed. A textured plate imitates the original.
-- Check the layer preview before printing: nothing should start in mid-air.
-
-## Other parts you need
-**[Full list with pictures, sizes and models](PARTS.md)**. In short:
-- 6 case screws: the originals (13 mm), if the 2.5 mm hole suits them (try it on the coupon), or M3 × 12.
-- The original board and power supply screws.
-- 2 steel pins, 2 mm in diameter: one 18 mm long and one 24 mm long (hinge).
-- 3 M3 × 8 screws: 2 for the latch bracket and 1 for the lid.
-- 1 ballpoint pen spring cut to about 6 mm (eject).
-
-## Assembly
-1. Base: 1 mm rings on the four drive posts. Then the board, power supply, fan and drive.
-2. IR window and power board in the right corner.
-3. Upper shell, upside down, in this order:
-   - Memory Card doors: push the pins into their slots, from the inside towards the front;
-   - buttons, also from the inside;
-   - latch, with the spring already in the bracket: fit both together and tighten the 2 screws.
-4. Close it, tighten the 6 screws from below and fit the square covers. If one is loose, use double-sided tape.
-5. Lid: line it up and insert the pins from the right, the 18 mm one first, then the 24 mm one. A drop of glue at the end keeps the last one in.
-6. The M3 screw under the lid, in the front right corner, presses the "lid closed" switch. Adjust its height until the switch only triggers with the lid closed.
-
-## Differences from the original
-- Pin hinge instead of a sprung arm.
-- The Memory Card doors close by their own weight, without a spring. They also swing a little higher, so the card can pass.
-- The holes on the left side, next to the power supply, are only cosmetic. It was not possible to confirm which ones are open on the original.
-- Only one hook on the lid. The second is just the cut-out.
-- Letters and symbols are slightly thicker, for a 0.4 mm nozzle. The eject symbol is solid.
-- The text of the laser label was not copied: only its recess is there.
-- The floor of the disc bay has cut-outs for the fan and the lens motor.
-
-## Safety
-The internal power supply carries mains voltage and holds a charge after it is switched off. Unplug it and wait a few minutes before touching anything. Never power it with the case open. Before playing the first disc, spin one by hand and check that it does not rub.
+| `3MF/` | plates ready to slice |
+| `STL/` | single parts, already in printing position. `split/` has the cut ones (`2x1` = 2 columns × 1 row). Print 4 of the ring you use |
+| `STEP/` | for FreeCAD, Fusion 360, SolidWorks. Parts are in their place in the console. `electronics_reference.step` has the simplified electronics |
+| `hdd_version/` | the version with a hard drive bay |
+| `viewer.html` | interactive 3D model: download it and open it in a browser |
+| `src/` | the Python code that generates everything |
 
 ## Modifying it
-The simplest way is to open the `STEP/` files in your CAD program. To change it through the code (tested with Python 3.12):
+The simplest way is to open the `STEP/` files in your CAD program. To change it through the code (Python 3.12 to 3.14; tested with 3.12 on Linux):
 
 ```bash
 git clone https://github.com/osirisnasbre/ps2-slim-90000-case.git
@@ -134,26 +198,20 @@ python check_split.py      # joints of the split parts
 python check_plates.py     # does everything fit on the beds?
 python viewer.py           # generates the viewer
 python parts.py            # generates the parts list
+python pack.py             # generates the ZIPs of the release
 ```
 
-On Windows, activate with `.venv\Scripts\activate`. Run one command at a time; the first run is the slowest. Dimensions are in `src/parameters.py` and the shapes are in `src/case.py`. `build.py` deletes and recreates `3MF/` and `STL/split/`.
+- On Windows, activate with `.venv\Scripts\activate`. The engraved texts use the Liberation Sans font: without it, another font is used.
+- Run one command at a time; the first one is the slowest. `build.py` deletes and recreates `3MF/`, `STL/` and `STEP/`.
+- Dimensions are in `src/parameters.py`, shapes in `src/case.py`.
+- `measure_*.py`, `overlay.py` and `render.py` were used to measure from photos, which are not in the repository.
 
-The `measure_*.py`, `overlay.py` and `render.py` scripts were used to measure and compare against photos. The photos are not in the repository; see the credits for the sources.
+**Correcting a measurement:** run `python parameters.py` to see every name with the value in use. Create `src/measured.json` with the ones you measured, for example `{"disc_center": [100.0, 9.6]}`, and run the commands again. The origin is the leftmost front screw hole of the motherboard, and height 0 is the top of the board. The most useful ones: `psu_top_z`, `fan_z`, `damper_top_z`, `disc_center`. For the disc height, just change the rings.
 
-Printed it, or measured your console? Open an issue and say what fitted and what did not.
-
-## Correcting measurements
-Measure with calipers, in this order of importance:
-1. Height of the seated disc above the motherboard.
-2. Height of the top of the power supply board and of the top of the fan.
-3. Height of the drive rubbers.
-4. Position of the disc centre relative to the leftmost front board screw.
-5. Thickness of the memory card and height of its slot.
-
-Create `src/measured.json`, for example `{"disc_center": [101.5, 9.8]}`, using names from `src/parameters.py`. Then run the commands above again. For the disc height alone, just swap the rings (0.5 / 1.0 / 1.5 mm).
+Printed it, or measured your console? [Open an issue](https://github.com/osirisnasbre/ps2-slim-90000-case/issues) and say what fitted and what did not.
 
 ## Credits
-Exterior photos (also in the comparison image): Evan-Amos, Wikimedia Commons, public domain. Interior photos: iFixit. Board photos: [atherismods/PS2-Motherboard-Photos](https://github.com/atherismods/PS2-Motherboard-Photos). Official outer dimensions: Sony SCPH-90000CB manual.
+Exterior photos (also in the comparison image): Evan-Amos, Wikimedia Commons, public domain. Interior photos and disassembly: iFixit. Board photos: [atherismods/PS2-Motherboard-Photos](https://github.com/atherismods/PS2-Motherboard-Photos). Official dimensions: Sony SCPH-90000CB manual.
 
 ## License
 [MIT](LICENSE): use, modify and distribute it, keeping the copyright notice. No warranty.

@@ -1,6 +1,6 @@
 """Solids + meshes, cached by a hash of the sources."""
 import os,sys,pathlib,hashlib,json,numpy as np,manifold3d as m3,cadquery as cq
-H=pathlib.Path(__file__).parent; HDD=os.environ.get("PS2_HDD")=="1"      # PS2_HDD=1: version with the drive bay (hdd.py)
+H=pathlib.Path(__file__).parent; HDD=os.environ.get("PS2_HDD","").strip()=="1"      # PS2_HDD=1: version with the drive bay (hdd.py)
 ROOT=H.resolve().parent/("hdd_version" if HDD else "")
 def mani(w):
     r=None
