@@ -1,0 +1,5 @@
+src/cache/
+__pycache__/
+src/measured.json
+*.zip
+.venv/

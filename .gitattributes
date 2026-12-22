@@ -1,0 +1,8 @@
+* text=auto
+*.stl binary
+*.3mf binary
+*.png binary
+*.npz binary
+*.npy binary
+*.step -diff linguist-generated
+visualizador.html -diff linguist-generated
